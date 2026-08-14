@@ -24,6 +24,7 @@ const kindIcon = {
 const kindLabel = {
   object: "Objet",
   list: "Liste",
+  grid: "Grille",
   strings: "Textes",
   keyvalues: "Images",
 };
@@ -31,6 +32,7 @@ const kindLabel = {
 const kindColor = {
   object: { bg: "#eff6ff", fg: "#2563eb" },
   list: { bg: "#f0fdf4", fg: "#16a34a" },
+  grid: { bg: "#fef3c7", fg: "#d97706" },
   strings: { bg: "#fefce8", fg: "#ca8a04" },
   keyvalues: { bg: "#fdf2f8", fg: "#db2777" },
 };

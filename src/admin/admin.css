@@ -1096,6 +1096,47 @@ body {
 
 /* ---------- Image Upload ---------- */
 .admin-image-upload { width: 100%; }
+
+/* ---------- Grid Cards ---------- */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.admin-grid-card {
+  border: 1px solid var(--ta-border);
+  border-radius: 12px;
+  background: var(--ta-gray-50, #f9fafb);
+  overflow: hidden;
+}
+.admin-grid-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--ta-gray-100, #f3f4f6);
+  border-bottom: 1px solid var(--ta-border);
+}
+.admin-grid-card-index {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--ta-brand-50, #eff6ff);
+  color: var(--ta-brand-500, #3b82f6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.admin-grid-card-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- Image Upload ---------- */
 .admin-image-dropzone {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 8px; padding: 32px 20px; border: 2px dashed var(--ta-gray-300, #ccc);

@@ -640,6 +640,37 @@ export default function SectionEditor() {
               </div>
             )}
 
+            {schema.kind === "grid" && (
+              <div className="admin-grid">
+                {data.map((item, i) => (
+                  <div key={i} className="admin-grid-card">
+                    <div className="admin-grid-card-header">
+                      <span className="admin-grid-card-index">{i + 1}</span>
+                      <div className="admin-item-actions" style={{ flexDirection: "row", gap: 4 }}>
+                        <button className="admin-btn admin-btn--icon" onClick={() => moveItem(i, -1)} disabled={i === 0} title="Monter">
+                          <ChevronUp size={14} />
+                        </button>
+                        <button className="admin-btn admin-btn--icon" onClick={() => moveItem(i, 1)} disabled={i === data.length - 1} title="Descendre">
+                          <ChevronDown size={14} />
+                        </button>
+                        <button className="admin-btn admin-btn--icon danger" onClick={() => removeItem(i)} title="Supprimer" style={{ background: "#fee2e2", color: "#e53e3e" }}>
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="admin-grid-card-body">
+                      {schema.fields.map((f) => (
+                        <Field key={f.key} field={f} value={item[f.key]} onChange={(v) => setItem(i, f.key, v)} />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                <button className="admin-add-btn" onClick={addItem}>
+                  <Plus size={16} /> Ajouter {schema.itemLabel ? `un·e ${schema.itemLabel}` : "un élément"}
+                </button>
+              </div>
+            )}
+
             {schema.kind === "strings" && (
               <div className="admin-items">
                 {data.map((s, i) => (

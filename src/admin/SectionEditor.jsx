@@ -21,6 +21,7 @@ import { useContent } from "../context/ContentContext";
 const kindMeta = {
   object: { icon: ImageIcon, label: "objet" },
   list: { icon: ImageIcon, label: "liste" },
+  grid: { icon: ImageIcon, label: "grille" },
   strings: { icon: ImageIcon, label: "liste de textes" },
   keyvalues: { icon: ImageIcon, label: "images clé/valeur" },
 };

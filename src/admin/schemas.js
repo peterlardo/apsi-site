@@ -193,7 +193,7 @@ export const SCHEMAS = {
   },
   commissions: {
     label: "Commissions",
-    kind: "list",
+    kind: "grid",
     itemLabel: "commission",
     fields: [
       textField("id", "Identifiant", { placeholder: "formations-certifications" }),

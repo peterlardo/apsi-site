@@ -271,7 +271,7 @@ export const TEAM = [
   {
     name: "Rochard MAPOUKA",
     role: "Secrétaire Général de l'OCED",
-    img: "/team/mapouka.svg",
+    img: "/team/rochard.jpeg",
   },
 ];
 

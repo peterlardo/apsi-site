@@ -22,6 +22,7 @@ import contactRouter from "./contact.js";
 import newsletterRouter from "./newsletter.js";
 import consentsRouter from "./consents.js";
 import downloadsRouter from "./downloads.js";
+import imagesRouter from "./images.js";
 
 const app = new Hono();
 
@@ -43,6 +44,7 @@ app.get("/api/health", (c) => c.json({ ok: true, ts: Date.now() }));
 
 app.route("/api/auth", authRouter);
 app.route("/api/content", contentRouter);
+app.route("/api/content", imagesRouter);
 app.route("/api/members", membersRouter);
 app.route("/api/cotisations", cotisationsRouter);
 app.route("/api/documents", documentsRouter);

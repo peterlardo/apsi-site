@@ -254,7 +254,7 @@ export const TEAM = [
   {
     name: "Roch GOUAMPAKA",
     role: "Secrétaire Général APSI-CG",
-    img: "/team/gouampaka.jpg",
+    img: "/team/rod_gouampaka.jpeg",
   },
   {
     name: "Dessia SITA",
@@ -271,7 +271,7 @@ export const TEAM = [
   {
     name: "Rochard MAPOUKA",
     role: "Secrétaire Général de l'OCED",
-    img: "/team/rochard.jpeg",
+    img: "/team/rochard_mapouka.jpeg",
   },
 ];
 
@@ -286,7 +286,7 @@ export const BRANDS = [
   { name: "NEXT EVOLUTION", logo: "/partners/nextevolution.webp" },
   { name: "LUTESSA", logo: "/partners/lutessa.png" },
   { name: "CERTI-TRUST", logo: "/partners/certitrust.png" },
-  { name: "FACT CHECK CONGO", logo: "https://factcheck-congo.org/wp-content/uploads/2025/09/Sans-titre-1-1.jpg" },
+  { name: "FACT CHECK CONGO", logo: "/partners/factcheck.png" },
 ];
 
 export const TESTIMONIALS = [
@@ -583,6 +583,17 @@ export const MEMBER_BENEFITS = [
 
 export const HERO_SLIDES = ["/hero-1.jpg", "/hero-2.jpg", "/hero-3.jpg", "/hero-4.jpg"];
 
+export const HERO = {
+  title1: "Prévenir",
+  title2: "Protéger",
+  title3: "Renforcer",
+  subtitle: "le Cyberespace Congolais",
+  description: "L'APSI Congo est en effet née parce que des professionnels de la sécurité de l'information ont rejeté le diktat du silence face aux risques numériques.",
+  ctaText: "Devenir membre",
+  ctaLink: "/contact",
+  slides: ["/hero-1.jpg", "/hero-2.jpg", "/hero-3.jpg", "/hero-4.jpg"],
+};
+
 export const VALUES = [
   {
     icon: Target,
@@ -620,7 +631,7 @@ export const EXTRA_TEAM = [
   {
     name: "Dupond EBOULI",
     role: "Responsable de la commission Formation & Certification",
-    img: "/team/dupond-ebouli.svg",
+    img: "/team/dupond_ebouli.png",
   },
   {
     name: "Fred MABIALA",
@@ -635,7 +646,7 @@ export const EXTRA_TEAM = [
   {
     name: "NKODIA SAMBA Andy",
     role: "DPO APSI-CG",
-    img: "/team/andy-nkodia-samba.svg",
+    img: "/team/nkodia_andy.png",
   },
 ];
 

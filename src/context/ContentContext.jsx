@@ -25,6 +25,7 @@ import {
   MEMBER_BENEFITS,
   VALUES,
   HERO_SLIDES,
+  HERO,
   COMMISSIONS,
   EVENTS,
   CONTACT_CARDS,
@@ -55,6 +56,7 @@ const DEFAULTS = {
   MEMBER_BENEFITS,
   VALUES,
   HERO_SLIDES,
+  HERO,
   COMMISSIONS,
   EVENTS,
   CONTACT_CARDS,
@@ -82,6 +84,7 @@ const SECTION_TO_KEY = {
   images: "IMAGES",
   member_benefits: "MEMBER_BENEFITS",
   hero_slides: "HERO_SLIDES",
+  hero: "HERO",
   values: "VALUES",
   trainings: "TRAININGS",
   commissions: "COMMISSIONS",
@@ -108,12 +111,15 @@ function resolveIcons(value) {
   return value;
 }
 
+const LOCAL_ONLY_KEYS = new Set(["TEAM", "EXTRA_TEAM", "BRANDS"]);
+
 function buildContent(apiContent, blog) {
   const merged = { ...DEFAULTS };
   if (apiContent) {
     for (const [name, data] of Object.entries(apiContent)) {
       const key = SECTION_TO_KEY[name];
       if (!key) continue;
+      if (LOCAL_ONLY_KEYS.has(key)) continue;
       const resolved = resolveIcons(data);
       if (isPlainObject(data) && isPlainObject(DEFAULTS[key])) {
         merged[key] = { ...DEFAULTS[key], ...resolved };

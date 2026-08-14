@@ -58,6 +58,24 @@ export async function getSiteContent() {
   return apiFetch("/content", { auth: false });
 }
 
+export async function uploadContentImage(file) {
+  const base = import.meta.env.VITE_API_URL || "";
+  const formData = new FormData();
+  formData.append("file", file);
+  const token = getAccessToken();
+  const res = await fetch(`${base}/api/content/upload`, {
+    method: "POST",
+    credentials: "include",
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: formData,
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new ApiError(data.error || "Erreur lors de l'upload", res.status);
+  }
+  return res.json();
+}
+
 export async function getBlogPost(slug) {
   return apiFetch(`/content/blog/${encodeURIComponent(slug)}`, { auth: false });
 }

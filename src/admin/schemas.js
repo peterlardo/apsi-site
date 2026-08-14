@@ -4,6 +4,7 @@ const numberField = (key, label, extra = {}) => ({ key, label, type: "number", .
 const booleanField = (key, label, extra = {}) => ({ key, label, type: "boolean", ...extra });
 const iconField = (key, label = "Icône") => ({ key, label, type: "icon" });
 const urlField = (key, label, extra = {}) => ({ key, label, type: "url", ...extra });
+const imageField = (key, label, extra = {}) => ({ key, label, type: "image", ...extra });
 const stringList = (key, itemLabel) => ({ key, type: "strings", itemLabel });
 const objectGroup = (key, itemLabel, itemFields) => ({ key, type: "group", itemLabel, itemFields });
 
@@ -116,7 +117,7 @@ export const SCHEMAS = {
     label: "Partenaires",
     kind: "list",
     itemLabel: "partenaire",
-    fields: [textField("name", "Nom"), textField("logo", "Logo (URL)", { placeholder: "/partners/xxx.png" })],
+    fields: [textField("name", "Nom"), imageField("logo", "Logo")],
   },
   testimonials: {
     label: "Témoignages",
@@ -164,7 +165,20 @@ export const SCHEMAS = {
     itemLabel: "avantage",
     fields: [iconField("icon"), textField("title", "Titre"), textareaField("text", "Description")],
   },
-  hero_slides: { label: "Carrousel d'accueil (images)", kind: "strings", itemLabel: "image (URL)" },
+  hero: {
+    label: "Section Hero (accueil)",
+    kind: "object",
+    fields: [
+      textField("title1", "Titre ligne 1", { placeholder: "Prévenir" }),
+      textField("title2", "Titre ligne 2", { placeholder: "Protéger" }),
+      textField("title3", "Titre ligne 3", { placeholder: "Renforcer" }),
+      textareaField("subtitle", "Sous-titre", { placeholder: "le Cyberespace Congolais" }),
+      textareaField("description", "Description"),
+      textField("ctaText", "Texte du bouton CTA", { placeholder: "Devenir membre" }),
+      textField("ctaLink", "Lien du CTA", { placeholder: "/contact" }),
+      imageField("slides", "Images du carrousel"),
+    ],
+  },
   values: {
     label: "Mission, vision, valeurs",
     kind: "list",

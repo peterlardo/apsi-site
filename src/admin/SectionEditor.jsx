@@ -10,9 +10,10 @@ import {
   Plus,
   Save,
   Trash2,
+  Upload,
   X,
 } from "lucide-react";
-import { getSiteContent, saveSection } from "../lib/api";
+import { getSiteContent, saveSection, uploadContentImage } from "../lib/api";
 import { getIcon, ICON_NAMES } from "../lib/icons";
 import { getSchema } from "./schemas";
 import { useContent } from "../context/ContentContext";
@@ -74,6 +75,8 @@ function FieldInput({ field, value, onChange }) {
         </div>
       );
     }
+    case "image":
+      return <ImageUpload value={value} onChange={onChange} />;
     default:
       return (
         <input
@@ -92,6 +95,152 @@ function FieldLabel({ field }) {
       {field.label}
       {field.type === "icon" && <span className="hint"> — icône lucide</span>}
     </span>
+  );
+}
+
+function ImageUpload({ value, onChange }) {
+  const [uploading, setUploading] = useState(false);
+  const [dragOver, setDragOver] = useState(false);
+
+  async function handleFile(file) {
+    if (!file) return;
+    setUploading(true);
+    try {
+      const res = await uploadContentImage(file);
+      onChange(res.url);
+    } catch (err) {
+      alert(err.message || "Erreur lors de l'upload");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  function onDrop(e) {
+    e.preventDefault();
+    setDragOver(false);
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith("image/")) handleFile(file);
+  }
+
+  function onSelect(e) {
+    const file = e.target.files[0];
+    if (file) handleFile(file);
+  }
+
+  return (
+    <div className="admin-image-upload">
+      {value ? (
+        <div className="admin-image-preview">
+          <img src={value} alt="Aperçu" />
+          <div className="admin-image-actions">
+            <label className="admin-btn admin-btn--sm admin-btn--soft">
+              <Upload size={14} /> Changer
+              <input type="file" accept="image/*" onChange={onSelect} hidden />
+            </label>
+          </div>
+        </div>
+      ) : (
+        <div
+          className={`admin-image-dropzone ${dragOver ? "is-over" : ""}`}
+          onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={onDrop}
+        >
+          {uploading ? (
+            <Loader2 className="spin" size={28} />
+          ) : (
+            <>
+              <Upload size={28} strokeWidth={1.4} />
+              <span>Glissez une image ici ou</span>
+              <label className="admin-btn admin-btn--sm admin-btn--primary">
+                Parcourir
+                <input type="file" accept="image/*" onChange={onSelect} hidden />
+              </label>
+              <small>JPG, PNG, WebP, GIF, SVG — max 5 Mo</small>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ImageArrayUpload({ values, onChange }) {
+  const [uploading, setUploading] = useState(false);
+  const [dragOver, setDragOver] = useState(false);
+  const items = Array.isArray(values) ? values : [];
+
+  async function handleFile(file) {
+    if (!file) return;
+    setUploading(true);
+    try {
+      const res = await uploadContentImage(file);
+      onChange([...items, res.url]);
+    } catch (err) {
+      alert(err.message || "Erreur lors de l'upload");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  function onDrop(e) {
+    e.preventDefault();
+    setDragOver(false);
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith("image/")) handleFile(file);
+  }
+
+  function onSelect(e) {
+    const file = e.target.files[0];
+    if (file) handleFile(file);
+  }
+
+  function removeAt(i) {
+    const next = items.filter((_, idx) => idx !== i);
+    onChange(next);
+  }
+
+  function moveItem(i, dir) {
+    const next = [...items];
+    const target = i + dir;
+    if (target < 0 || target >= next.length) return;
+    [next[i], next[target]] = [next[target], next[i]];
+    onChange(next);
+  }
+
+  return (
+    <div className="admin-image-array">
+      <div className="admin-image-array-grid">
+        {items.map((url, i) => (
+          <div key={i} className="admin-image-array-item">
+            <img src={url} alt={`Slide ${i + 1}`} />
+            <div className="admin-image-array-overlay">
+              <button onClick={() => moveItem(i, -1)} disabled={i === 0}>▲</button>
+              <button onClick={() => removeAt(i)} className="danger">✕</button>
+              <button onClick={() => moveItem(i, 1)} disabled={i === items.length - 1}>▼</button>
+            </div>
+          </div>
+        ))}
+        <div
+          className={`admin-image-dropzone admin-image-dropzone--small ${dragOver ? "is-over" : ""}`}
+          onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={onDrop}
+        >
+          {uploading ? (
+            <Loader2 className="spin" size={22} />
+          ) : (
+            <>
+              <Upload size={22} strokeWidth={1.4} />
+              <label className="admin-btn admin-btn--sm admin-btn--primary">
+                <Plus size={14} /> Ajouter
+                <input type="file" accept="image/*" onChange={onSelect} hidden />
+              </label>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -274,7 +423,11 @@ export default function SectionEditor() {
   }
 
   function addItem() {
-    setData((d) => [...d, {}]);
+    const defaults = {};
+    for (const f of schema.fields) {
+      defaults[f.key] = f.type === "image" ? "" : "";
+    }
+    setData((d) => [...d, defaults]);
     markDirty();
   }
 
@@ -384,15 +537,58 @@ export default function SectionEditor() {
           <div className="admin-panel-body">
             {schema.kind === "object" && (
               <div className="admin-form" style={{ maxWidth: 640 }}>
-                {schema.fields.map((f) => (
-                  <Field key={f.key} field={f} value={data[f.key]} onChange={(v) => setObjectField(f.key, v)} />
-                ))}
+                {schema.fields.map((f) =>
+                  f.type === "image" && Array.isArray(data[f.key]) ? (
+                    <div key={f.key} className="admin-field">
+                      <FieldLabel field={f} />
+                      <ImageArrayUpload values={data[f.key]} onChange={(v) => setObjectField(f.key, v)} />
+                    </div>
+                  ) : (
+                    <Field key={f.key} field={f} value={data[f.key]} onChange={(v) => setObjectField(f.key, v)} />
+                  )
+                )}
               </div>
             )}
 
             {schema.kind === "list" && (
               <div className="admin-items">
-                {data.map((item, i) => (
+                {data.map((item, i) => {
+                  const hasImage = schema.fields.some((f) => f.type === "image");
+                  return hasImage ? (
+                    <div key={i} className="admin-item admin-item--compact">
+                      <div className="admin-compact-image">
+                        <ImageUpload
+                          value={item[schema.fields.find((f) => f.type === "image")?.key]}
+                          onChange={(v) => setItem(i, schema.fields.find((f) => f.type === "image")?.key, v)}
+                        />
+                      </div>
+                      <div className="admin-compact-inputs">
+                        {schema.fields.filter((f) => f.type !== "image").map((f) => (
+                          <input
+                            key={f.key}
+                            type="text"
+                            value={item[f.key] ?? ""}
+                            onChange={(e) => setItem(i, f.key, e.target.value)}
+                            placeholder={f.label}
+                            className="admin-compact-input"
+                          />
+                        ))}
+                      </div>
+                      <div className="admin-item-actions">
+                        <div className="admin-compact-actions-row">
+                          <button className="admin-btn admin-btn--icon" onClick={() => moveItem(i, -1)} disabled={i === 0} title="Monter">
+                            <ChevronUp size={15} />
+                          </button>
+                          <button className="admin-btn admin-btn--icon" onClick={() => moveItem(i, 1)} disabled={i === data.length - 1} title="Descendre">
+                            <ChevronDown size={15} />
+                          </button>
+                        </div>
+                        <button className="admin-btn admin-btn--sm danger" onClick={() => removeItem(i)} title="Supprimer" style={{ background: "#fee2e2", color: "#e53e3e" }}>
+                          <Trash2 size={13} /> Supprimer
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
                   <div key={i} className="admin-item">
                     <span className="admin-item-index">{i + 1}</span>
                     <div className="admin-item-fields">
@@ -435,7 +631,8 @@ export default function SectionEditor() {
                       </button>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
                 <button className="admin-add-btn" onClick={addItem}>
                   <Plus size={16} /> Ajouter {schema.itemLabel ? `un·e ${schema.itemLabel}` : "un élément"}
                 </button>

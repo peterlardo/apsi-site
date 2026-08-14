@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ShieldCheck, Eye, Lock } from "lucide-react";
+import { ShieldCheck, Eye, Lock, Mail } from "lucide-react";
 import PageHero from "../components/PageHero";
 import Reveal from "../components/Reveal";
 import { useContent } from "../context/ContentContext";
@@ -153,6 +153,15 @@ export default function PolitiqueConfidentialite() {
                 ))}
               </div>
             </div>
+          </Reveal>
+          <Reveal delay={720}>
+            <p className="legal-small">
+              Politique de confidentialité mise à jour le {new Date().toLocaleDateString("fr-FR", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}.
+            </p>
           </Reveal>
         </div>
       </section>

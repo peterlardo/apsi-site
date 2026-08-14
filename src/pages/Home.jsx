@@ -59,32 +59,32 @@ export default function Home() {
   const [servicesOpen, setServicesOpen] = useState(false);
       const {
     content: {
-      COMPANY, FEATURES, SERVICES, PROJECTS, PROCESS, BRANDS, BLOG_POSTS, IMAGES, HERO_SLIDES,
+      COMPANY, FEATURES, SERVICES, PROJECTS, PROCESS, BRANDS, BLOG_POSTS, IMAGES, HERO_SLIDES, HERO,
     },
   } = useContent();
+  const heroSlides = (HERO.slides && HERO.slides.length > 0) ? HERO.slides : HERO_SLIDES;
   return (
     <>
       {/* ===== HERO ===== */}
       <section className="hero">
-        <HeroSlider slides={HERO_SLIDES} />
+        <HeroSlider slides={heroSlides} />
         <div className="container">
           <div>
             <Reveal delay={100}>
               <h1 className="hero-title">
-                <strong>Prévenir</strong>,<br />
-                <strong>Protéger</strong> et<br />
-                <strong>Renforcer</strong> le <em>Cyberespace</em> <span className="outline">Congolais</span>
+                <strong>{HERO.title1}</strong>,<br />
+                <strong>{HERO.title2}</strong> et<br />
+                <strong>{HERO.title3}</strong> <em>{HERO.subtitle}</em>
               </h1>
             </Reveal>
             <Reveal delay={200}>
               <p className="hero-desc">
-                L'APSI Congo est en effet née parce que des professionnels de la sécurité de l'information ont
-                rejeté le diktat du silence face aux risques numériques.
+                {HERO.description}
               </p>
             </Reveal>
             <Reveal delay={300}>
               <div className="hero-ctas">
-                <Btn to="/contact" className="btn--member">Devenir membre</Btn>
+                <Btn to={HERO.ctaLink || "/contact"} className="btn--member">{HERO.ctaText || "Devenir membre"}</Btn>
                 <a className="hero-call" href={`tel:${COMPANY.phone.replace(/\s/g, "")}`}>
                   <span className="hero-call-icon"><Phone size={22} /></span>
                   <span>

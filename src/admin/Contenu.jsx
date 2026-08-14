@@ -9,15 +9,30 @@ import {
   Loader2,
   RefreshCw,
   Search,
+  ArrowRight,
 } from "lucide-react";
 import { getContentAdmin } from "../lib/api";
-import { getSchema } from "./schemas";
+import { getSchema, SECTION_LABELS } from "./schemas";
 
 const kindIcon = {
   object: Braces,
   list: List,
   strings: ListOrdered,
   keyvalues: ImageIcon,
+};
+
+const kindLabel = {
+  object: "Objet",
+  list: "Liste",
+  strings: "Textes",
+  keyvalues: "Images",
+};
+
+const kindColor = {
+  object: { bg: "#eff6ff", fg: "#2563eb" },
+  list: { bg: "#f0fdf4", fg: "#16a34a" },
+  strings: { bg: "#fefce8", fg: "#ca8a04" },
+  keyvalues: { bg: "#fdf2f8", fg: "#db2777" },
 };
 
 function formatDate(iso) {
@@ -37,7 +52,12 @@ export default function Contenu() {
     setError("");
     try {
       const res = await getContentAdmin();
-      setSections(res.sections || []);
+      const dbSections = res.sections || [];
+      const dbNames = new Set(dbSections.map((s) => s.name));
+      const missing = Object.keys(SECTION_LABELS)
+        .filter((n) => !dbNames.has(n))
+        .map((n) => ({ name: n, items: 0, updated_at: null }));
+      setSections([...dbSections, ...missing]);
     } catch (err) {
       setError(err.message || "Impossible de charger le contenu");
     } finally {
@@ -70,11 +90,11 @@ export default function Contenu() {
 
       {error && <div className="admin-alert admin-alert--error">{error}</div>}
 
-      <div className="admin-field" style={{ marginBottom: 18 }}>
+      <div className="admin-field" style={{ marginBottom: 22 }}>
         <div style={{ position: "relative" }}>
           <Search
             size={17}
-            style={{ position: "absolute", left: 13, top: "50%", transform: "translateY(-50%)", color: "var(--admin-muted)" }}
+            style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--ta-gray-400)" }}
           />
           <input
             className="admin-input"
@@ -82,7 +102,7 @@ export default function Contenu() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Rechercher une section…"
-            style={{ paddingLeft: 40 }}
+            style={{ paddingLeft: 42, height: 44, borderRadius: 12, fontSize: "0.9rem" }}
           />
         </div>
       </div>
@@ -94,28 +114,37 @@ export default function Contenu() {
       ) : filtered.length === 0 ? (
         <div className="admin-empty">Aucune section trouvée.</div>
       ) : (
-        <div className="admin-sections-list">
+        <div className="contenu-grid">
           {filtered.map((s) => {
             const schema = getSchema(s.name);
-            const KindIcon = kindIcon[schema?.kind] || Braces;
+            const kind = schema?.kind || "object";
+            const KindIcon = kindIcon[kind] || Braces;
+            const colors = kindColor[kind] || kindColor.object;
             return (
-              <Link key={s.id} to={`/admin/contenu/${s.name}`} className="admin-section-row">
-                <span className="admin-section-type">
-                  <KindIcon size={20} />
-                </span>
-                <span className="admin-section-main">
-                  <strong>{schema?.label || s.name}</strong>
-                  <small>
-                    {s.name} · {schema?.kind === "object" ? "objet" : schema?.kind === "keyvalues" ? "images" : schema?.kind === "strings" ? "textes" : "liste"}
-                  </small>
-                </span>
-                <span className="admin-section-meta">
-                  <span className="badge badge--gray">{s.items} éléments</span>
-                  <small style={{ color: "var(--admin-muted)" }}>{formatDate(s.updated_at)}</small>
-                  <span className="admin-section-edit admin-btn admin-btn--soft admin-btn--sm">
-                    <FilePenLine size={14} /> Éditer
+              <Link key={s.id} to={`/admin/contenu/${s.name}`} className="contenu-card">
+                <div className="contenu-card-top">
+                  <div className="contenu-card-icon" style={{ background: colors.bg, color: colors.fg }}>
+                    <KindIcon size={22} />
+                  </div>
+                  <span className="contenu-card-badge" style={{ background: colors.bg, color: colors.fg }}>
+                    {kindLabel[kind]}
                   </span>
-                </span>
+                </div>
+                <div className="contenu-card-body">
+                  <h4>{schema?.label || s.name}</h4>
+                  <p className="contenu-card-slug">{s.name}</p>
+                </div>
+                <div className="contenu-card-footer">
+                  <div className="contenu-card-stats">
+                    <span className="contenu-card-count">{s.items}</span>
+                    <span className="contenu-card-count-label">éléments</span>
+                  </div>
+                  <span className="contenu-card-date">{formatDate(s.updated_at)}</span>
+                </div>
+                <div className="contenu-card-action">
+                  <span>Éditer</span>
+                  <ArrowRight size={15} />
+                </div>
               </Link>
             );
           })}

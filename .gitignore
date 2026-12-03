@@ -1,6 +1,6 @@
 node_modules/
 dist/
-server/data/
+**/server/data/
 server/.env
 .env
 .env.*

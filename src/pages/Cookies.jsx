@@ -118,12 +118,12 @@ export default function Cookies() {
           <Reveal delay={240}>
             <h2>Vos droits sur les données de navigation</h2>
             <p>
-              Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et d'effacement
-              relatifs aux données de navigation. Adressez votre demande au DPD à{" "}
-              <a href="mailto:dpo@apsi-cg.org">dpo@apsi-cg.org</a>.
+              Conformément au RGPD et à la loi n° 29-2019, vous disposez d'un droit d'accès, de rectification et d'effacement
+              relatifs aux données de navigation. Réponse sous 1 mois. Adressez votre demande au DPO à{" "}
+              <a href="mailto:dpo@apsi.cg">dpo@apsi.cg</a> (copie <a href="mailto:dpo@apsi-cg.org">dpo@apsi-cg.org</a>).
             </p>
             <p>
-              Pour en savoir plus : <a href="/politique-confidentialite">Politique de confidentialité</a>.
+              Pour en savoir plus : <a href={`${import.meta.env.BASE_URL}politique-confidentialite`}>Politique de confidentialité</a>.
             </p>
           </Reveal>
         </div>

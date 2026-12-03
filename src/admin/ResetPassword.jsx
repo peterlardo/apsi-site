@@ -42,7 +42,7 @@ export default function ResetPassword() {
     return (
       <div className="admin-login">
         <div className="admin-login-head">
-          <img src="/logo.png" alt="APSI-CG" className="admin-login-logo" />
+          <img src={`${import.meta.env.BASE_URL}logo.png`} alt="APSI-CG" className="admin-login-logo" />
           <h1>Lien invalide</h1>
           <p className="admin-login-sub">Aucun jeton de réinitialisation trouvé dans l'URL.</p>
         </div>
@@ -59,7 +59,7 @@ export default function ResetPassword() {
   return (
     <div className="admin-login">
       <div className="admin-login-head">
-        <img src="/logo.png" alt="APSI-CG" className="admin-login-logo" />
+        <img src={`${import.meta.env.BASE_URL}logo.png`} alt="APSI-CG" className="admin-login-logo" />
         <h1>Nouveau mot de passe</h1>
         <p className="admin-login-sub">Choisissez un nouveau mot de passe pour votre compte.</p>
       </div>

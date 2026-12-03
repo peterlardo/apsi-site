@@ -37,7 +37,10 @@ export default function MentionsLegales() {
             <h2>Hébergeur</h2>
             <table className="legal-table">
               <tbody>
-                <tr><th>Hébergeur</th><td>OVHcloud — Siège social : 2 rue Kellermann, 59100 Roubaix, France</td></tr>
+                <tr><th>Hébergeur</th><td>O2SWITCH — Siège social : 222-224 Boulevard Gustave Flaubert, 63000 Clermont-Ferrand, France — RCS Clermont-Ferrand 510 909 807 — tél. 04 44 44 60 40 — <a href="https://www.o2switch.fr" target="_blank" rel="noreferrer">o2switch.fr</a></td></tr>
+                <tr><th>CDN / Protection (sous-traitant)</th><td>Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, USA — <a href="https://www.cloudflare.com" target="_blank" rel="noreferrer">cloudflare.com</a> — DPF et CCT</td></tr>
+                <tr><th>Maintenance</th><td>EROSIS-CONSEIL, Rép. du Congo</td></tr>
+                <tr><th>Messagerie</th><td>O2SWITCH, France</td></tr>
                 <tr><th>Directeur de la publication</th><td>Murphy SEMO</td></tr>
               </tbody>
             </table>
@@ -58,7 +61,7 @@ export default function MentionsLegales() {
             <p>
               Le site utilise des cookies nécessaires et, sous votre consentement, des cookies de mesure
               d'audience. Reportez-vous à notre{" "}
-              <a href="/cookies">politique Cookies</a> pour plus d'informations.
+              <a href={`${import.meta.env.BASE_URL}cookies`}>politique Cookies</a> pour plus d'informations.
             </p>
           </Reveal>
 
@@ -66,7 +69,7 @@ export default function MentionsLegales() {
             <h2>Données personnelles</h2>
             <p>
               La collecte et le traitement des données personnelles sont décrits dans notre{" "}
-              <a href="/politique-confidentialite">politique de confidentialité</a>.
+              <a href={`${import.meta.env.BASE_URL}politique-confidentialite`}>politique de confidentialité</a>.
             </p>
           </Reveal>
 

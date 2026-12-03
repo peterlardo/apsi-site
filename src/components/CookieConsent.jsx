@@ -75,8 +75,8 @@ export default function CookieConsent() {
           <p>
             Nous utilisons des cookies nécessaires au fonctionnement du site ainsi que des cookies de mesure
             d'audience et de publicité, conformément à notre{" "}
-            <a href="/cookies" className="underline">politique Cookies</a> et{" "}
-            <a href="/politique-confidentialite" className="underline">confidentialité</a>.
+            <a href={`${import.meta.env.BASE_URL}cookies`} className="underline">politique Cookies</a> et{" "}
+            <a href={`${import.meta.env.BASE_URL}politique-confidentialite`} className="underline">confidentialité</a>.
           </p>
         </div>
         <div className="cookie-banner__actions">

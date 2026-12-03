@@ -30,7 +30,7 @@ export default function ForgotPassword() {
   return (
     <div className="admin-login">
       <div className="admin-login-head">
-        <img src="/logo.png" alt="APSI-CG" className="admin-login-logo" />
+        <img src={`${import.meta.env.BASE_URL}logo.png`} alt="APSI-CG" className="admin-login-logo" />
         <h1>Mot de passe oublié</h1>
         <p className="admin-login-sub">Entrez votre adresse email pour recevoir un lien de réinitialisation.</p>
       </div>

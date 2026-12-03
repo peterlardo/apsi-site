@@ -39,7 +39,7 @@ export default function Login() {
   return (
     <div className="admin-login">
       <div className="admin-login-head">
-        <img src="/logo.png" alt="APSI-CG" className="admin-login-logo" />
+        <img src={`${import.meta.env.BASE_URL}logo.png`} alt="APSI-CG" className="admin-login-logo" />
         <h1>Espace administration</h1>
         <p className="admin-login-sub">Connectez-vous pour accéder au tableau de bord APSI-CG</p>
       </div>

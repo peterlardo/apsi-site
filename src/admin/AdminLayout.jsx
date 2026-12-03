@@ -115,7 +115,7 @@ export default function AdminLayout() {
       />
       <aside className={`admin-sidebar${sidebarOpen ? " is-open" : ""}`}>
         <div className="admin-sidebar-brand">
-          <img src="/logo-white.png" alt="APSI-CG" className="admin-sidebar-logo" />
+          <img src={`${import.meta.env.BASE_URL}logo-white.png`} alt="APSI-CG" className="admin-sidebar-logo" />
         </div>
 
         <nav className="admin-nav">

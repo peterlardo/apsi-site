@@ -150,7 +150,7 @@ export default function TrainingDetail() {
         <PageHero
           title={<>Formation <em>introuvable</em></>}
           crumbs={[{ label: "Formations", path: "/formations" }, { label: "Introuvable" }]}
-          image="/formations-header-watermark.png"
+          image={`${import.meta.env.BASE_URL}formations-header-watermark.png`}
           className="page-hero--formations"
         />
         <section className="section formations-section">
@@ -175,7 +175,7 @@ export default function TrainingDetail() {
       <PageHero
         title={<>{training?.title || "Détail formation"}</>}
         crumbs={[{ label: "Formations", path: "/formations" }, { label: training?.title || "Détail" }]}
-        image="/formations-header-watermark.png"
+        image={`${import.meta.env.BASE_URL}formations-header-watermark.png`}
         className="page-hero--formations"
       />
 
@@ -309,7 +309,7 @@ export default function TrainingDetail() {
                     />
                     <span>
                       J'accepte que mes données soient traitées pour mon inscription à la formation (RGPD).{" "}
-                      <a href="/politique-confidentialite" className="consent-link">En savoir plus</a>
+                      <a href={`${import.meta.env.BASE_URL}politique-confidentialite`} className="consent-link">En savoir plus</a>
                     </span>
                   </label>
                   <button type="submit" className="btn btn--member training-submit" disabled={submitting || !trainingKey(training)}>

@@ -35,7 +35,7 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="newsletter section" style={{ padding: "60px 0" }}>
+    <section className="newsletter section" style={{ padding: "60px 0", background: "#fff", color: "var(--teal)" }}>
       <div className="container newsletter-inner">
         <Reveal>
           <h2>Inscrivez-vous à notre newsletter</h2>
@@ -66,7 +66,7 @@ export default function Newsletter() {
               />
               <span>
                 J'accepte de recevoir la newsletter et les alertes (RGPD).{" "}
-                <a href="/politique-confidentialite" className="consent-link">Confidentialité</a>
+                <a href={`${import.meta.env.BASE_URL}politique-confidentialite`} className="consent-link">Confidentialité</a>
               </span>
             </label>
             {sent && <p className="newsletter-note" style={{ color: "var(--lime-400)" }}>Merci ! Un e-mail de confirmation vous a été envoyé.</p>}

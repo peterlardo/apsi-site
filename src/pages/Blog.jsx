@@ -42,7 +42,7 @@ export default function Blog() {
           <SectionHead
             center
             tag="Actualités & analyses"
-            title="Lisez nos dernières analyses"
+            title="Lisez nos dernières actualités"
             text="Des articles d'experts sur la cybersécurité, la réglementation et les bonnes pratiques."
           />
           <div className="blog-grid">

@@ -111,7 +111,7 @@ function resolveIcons(value) {
   return value;
 }
 
-const LOCAL_ONLY_KEYS = new Set(["TEAM", "EXTRA_TEAM", "BRANDS"]);
+const LOCAL_ONLY_KEYS = new Set(["TEAM", "EXTRA_TEAM", "BRANDS", "IMAGES"]);
 
 function buildContent(apiContent, blog) {
   const merged = { ...DEFAULTS };

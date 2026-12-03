@@ -122,7 +122,7 @@ export default function Contact() {
                      />
                      <span>
                        J'accepte que mes données soient traitées pour répondre à ma demande (champ obligatoire).
-                       <a href="/politique-confidentialite" className="consent-link"> En savoir plus</a>
+                       <a href={`${import.meta.env.BASE_URL}politique-confidentialite`} className="consent-link"> En savoir plus</a>
                      </span>
                    </label>
                    <label className="consent-checkbox">

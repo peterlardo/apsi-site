@@ -249,17 +249,17 @@ export const TEAM = [
   {
     name: "André LONDE",
     role: "Vice-Président APSI-CG",
-    img: "/team/londe.jpg",
+    img: `${import.meta.env.BASE_URL}team/londe.jpg`,
   },
   {
     name: "Roch GOUAMPAKA",
     role: "Secrétaire Général APSI-CG",
-    img: "/team/rod_gouampaka.jpeg",
+    img: `${import.meta.env.BASE_URL}team/rod_gouampaka.jpeg`,
   },
   {
     name: "Dessia SITA",
     role: "Trésorière",
-    img: "/team/sita.jpg",
+    img: `${import.meta.env.BASE_URL}team/sita.jpg`,
   },
 
 
@@ -271,22 +271,23 @@ export const TEAM = [
   {
     name: "Rochard MAPOUKA",
     role: "Secrétaire Général de l'OCED",
-    img: "/team/rochard_mapouka.jpeg",
+    img: `${import.meta.env.BASE_URL}team/rochard_mapouka.jpeg`,
   },
 ];
 
 export const BRANDS = [
-  { name: "ACPCE", logo: "/partners/acpce.png" },
-  { name: "CARIA", logo: "/partners/caria.png" },
-  { name: "ADEN", logo: "/partners/aden.png" },
-  { name: "ARTF", logo: "/partners/artf.png" },
-  { name: "Ministère du Commerce", logo: "/partners/commerce.png" },
-  { name: "EROSIS CONSEIL", logo: "/partners/erosis.png" },
-  { name: "MOUFARMA", logo: "/partners/moufarma.png" },
-  { name: "NEXT EVOLUTION", logo: "/partners/nextevolution.webp" },
-  { name: "LUTESSA", logo: "/partners/lutessa.png" },
-  { name: "CERTI-TRUST", logo: "/partners/certitrust.png" },
-  { name: "FACT CHECK CONGO", logo: "/partners/factcheck.png" },
+  { name: "ACPCE", logo: `${import.meta.env.BASE_URL}partners/acpce.png` },
+  { name: "ADEN", logo: `${import.meta.env.BASE_URL}partners/aden.png` },
+  { name: "ARTF", logo: `${import.meta.env.BASE_URL}partners/artf.png` },
+  { name: "CARIA", logo: `${import.meta.env.BASE_URL}partners/caria.png` },
+  { name: "CERTI-TRUST", logo: `${import.meta.env.BASE_URL}partners/certitrust.png` },
+  { name: "EROSIS CONSEIL", logo: `${import.meta.env.BASE_URL}partners/erosis.png` },
+  { name: "LUTESSA", logo: `${import.meta.env.BASE_URL}partners/lutessa.png` },
+  { name: "Ministère PME", logo: `${import.meta.env.BASE_URL}partners/min_pme.png` },
+  { name: "Ministère du Commerce", logo: `${import.meta.env.BASE_URL}partners/min_commerce.png` },
+  { name: "Ministère de la Justice", logo: `${import.meta.env.BASE_URL}partners/min_justice.jpg` },
+  { name: "MOUFARMA", logo: `${import.meta.env.BASE_URL}partners/moufarma.png` },
+  { name: "NEXT EVOLUTION", logo: `${import.meta.env.BASE_URL}partners/nextevolution.webp` },
 ];
 
 export const TESTIMONIALS = [
@@ -548,7 +549,7 @@ export const DOWNLOADS = [
 ];
 
 export const IMAGES = {
-  hero: "/hero-1.jpg",
+  hero: `${import.meta.env.BASE_URL}hero-1.jpg`,
   heroAbout: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=70",
   heroServices: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=70",
   heroProjects: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=70",
@@ -560,8 +561,8 @@ export const IMAGES = {
   heroEvenements: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=70",
   heroTeam: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=70",
   heroTelechargements: "https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=1600&q=70",
-  aboutMain: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80",
-  aboutSmall: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80",
+  aboutMain: `${import.meta.env.BASE_URL}home1.jpeg`,
+  aboutSmall: `${import.meta.env.BASE_URL}home2.jpeg`,
   ceo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80",
   choose: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80",
   cta: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80",
@@ -581,7 +582,7 @@ export const MEMBER_BENEFITS = [
   { icon: GraduationCap, title: "Formation continue", text: "Restez à jour grâce à nos formations, webinaires et ateliers pratiques." },
 ];
 
-export const HERO_SLIDES = ["/hero-1.jpg", "/hero-2.jpg", "/hero-3.jpg", "/hero-4.jpg"];
+export const HERO_SLIDES = [`${import.meta.env.BASE_URL}hero-1.jpg`, `${import.meta.env.BASE_URL}hero-2.jpg`, `${import.meta.env.BASE_URL}hero-3.jpg`, `${import.meta.env.BASE_URL}hero-4.jpg`];
 
 export const HERO = {
   title1: "Prévenir",
@@ -591,7 +592,7 @@ export const HERO = {
   description: "L'APSI Congo est en effet née parce que des professionnels de la sécurité de l'information ont rejeté le diktat du silence face aux risques numériques.",
   ctaText: "Devenir membre",
   ctaLink: "/contact",
-  slides: ["/hero-1.jpg", "/hero-2.jpg", "/hero-3.jpg", "/hero-4.jpg"],
+  slides: [`${import.meta.env.BASE_URL}hero-1.jpg`, `${import.meta.env.BASE_URL}hero-2.jpg`, `${import.meta.env.BASE_URL}hero-3.jpg`, `${import.meta.env.BASE_URL}hero-4.jpg`],
 };
 
 export const VALUES = [
@@ -616,37 +617,37 @@ export const EXTRA_TEAM = [
   {
     name: "Vince TOKANOU",
     role: "Responsable de la commission Innovation & Projets",
-    img: "/team/vince-tokanou.jpg",
+    img: `${import.meta.env.BASE_URL}team/vince-tokanou.jpg`,
   },
   {
     name: "Patrick ITSOUA",
     role: "Responsable de la commission Plaidoyer & Relations Institutionnelles",
-    img: "/team/patrick-itsoua.jpg",
+    img: `${import.meta.env.BASE_URL}team/patrick-itsoua.jpg`,
   },
   {
     name: "M'VIBOUDOULOU Simon William",
     role: "Responsable de la commission Conformité et Contentieux",
-    img: "/team/simon-william-mviboudoulou.jpg",
+    img: `${import.meta.env.BASE_URL}team/simon-william-mviboudoulou.jpg`,
   },
   {
     name: "Dupond EBOULI",
     role: "Responsable de la commission Formation & Certification",
-    img: "/team/dupond_ebouli.png",
+    img: `${import.meta.env.BASE_URL}team/dupond_ebouli.png`,
   },
   {
     name: "Fred MABIALA",
     role: "Responsable de la commission Veille & Recherches",
-    img: "/team/fred-mabiala.jpg",
+    img: `${import.meta.env.BASE_URL}team/fred-mabiala.jpg`,
   },
   {
     name: "Ronnie NSAFFOU-MBATCHI",
     role: "Responsable de la Commission communication et médias",
-    img: "/team/ronnie-nsaffou-mbatchi.jpg",
+    img: `${import.meta.env.BASE_URL}team/ronnie-nsaffou-mbatchi.jpg`,
   },
   {
     name: "NKODIA SAMBA Andy",
     role: "DPO APSI-CG",
-    img: "/team/nkodia_andy.png",
+    img: `${import.meta.env.BASE_URL}team/nkodia_andy.png`,
   },
 ];
 

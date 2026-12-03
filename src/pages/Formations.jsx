@@ -101,7 +101,7 @@ export default function Formations() {
       <PageHero
         title={<>Nos <em>formations</em></>}
         crumbs={[{ label: "Formations" }]}
-        image="/formations-header-watermark.png"
+        image={`${import.meta.env.BASE_URL}formations-header-watermark.png`}
         className="page-hero--formations"
       />
 

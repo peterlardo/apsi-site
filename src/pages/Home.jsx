@@ -129,10 +129,7 @@ export default function Home() {
           <Reveal className="about-visual">
             <img className="about-img-main" src={IMAGES.aboutMain} alt="Équipe APSI-CG en réunion" loading="lazy" />
             <img className="about-img-small" src={IMAGES.aboutSmall} alt="Atelier de travail" loading="lazy" />
-            <div className="about-badge">
-              <b>150+</b>
-              <small>Nos audits réalisés<br />avec succès</small>
-            </div>
+
           </Reveal>
           <Reveal delay={120} className="about-content">
             <SectionHead
@@ -169,7 +166,7 @@ export default function Home() {
           <div className="projects-grid">
             {PROJECTS.map((p, i) => (
               <Reveal key={i} delay={i * 90}>
-                <div className="project-card">
+                <Link to="/projets" className="project-card">
                   <img src={IMAGES[`project${i + 1}`]} alt={p.title} loading="lazy" />
                   <div className="project-overlay">
                     <span className="tag">{p.tag}</span>
@@ -178,7 +175,7 @@ export default function Home() {
                       <ArrowUpRight size={15} /> Voir le projet
                     </span>
                   </div>
-                </div>
+                </Link>
               </Reveal>
             ))}
           </div>
@@ -297,7 +294,7 @@ export default function Home() {
           <Reveal>
             <div className="brands-row">
               {BRANDS.map((b, i) => (
-                <span className="brand-item" key={i} title={b.name}>
+                <span className="brand-item" key={i} data-tooltip={b.name}>
                   <img src={b.logo} alt={b.name} className="brand-logo" loading="lazy" />
                 </span>
               ))}
@@ -312,7 +309,7 @@ export default function Home() {
           <SectionHead
             row
             tag="Dernier blog"
-            title={<strong>Nos dernières analyses</strong>}
+            title={<strong>Nos dernières actualités</strong>}
             action={
               <Btn to="/actualites" className="btn--outline" small>Voir toutes les actualités</Btn>
             }

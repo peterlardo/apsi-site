@@ -1,58 +1,40 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Reveal from "../components/Reveal";
-import SectionHead from "../components/SectionHead";
-import PageHero from "../components/PageHero";
+import InnerDoc from "../components/InnerDoc";
 import CtaSection from "../components/CtaSection";
 import Newsletter from "../components/Newsletter";
 import { useContent } from "../context/ContentContext";
+import { useLang } from "../context/LangContext";
 
 export default function Projects() {
   const { content: { PROJECTS, IMAGES } } = useContent();
+  const { lang } = useLang();
   return (
     <>
-      <PageHero
-        title={<>Nos <em>projets</em></>}
-        crumbs={[{ label: "Pages" }, { label: "Nos projets" }]}
-        image={IMAGES.heroProjects}
-      />
-
-      <section className="section">
-        <div className="container">
-          <SectionHead
-            center
-            tag="Projets récents"
-            title="Parcourez nos projets récents"
-            text="Des missions concrètes menées auprès d'organisations publiques et privées au Congo."
-          />
-          <div className="projects-grid">
-            {PROJECTS.map((p, i) => (
-              <Reveal key={i} delay={(i % 4) * 90}>
-                <div className="project-card">
-                  <img src={IMAGES[`project${i + 1}`]} alt={p.title} loading="lazy" />
-                  <div className="project-overlay">
-                    <span className="tag">{p.tag}</span>
-                    <h3>{p.title}</h3>
-                    <p style={{ color: "#9aa7c2", fontSize: 13.5, marginTop: 8 }}>{p.text}</p>
-                    <span className="link-more" style={{ marginTop: 12 }}>
-                      <ArrowUpRight size={15} /> Étude de cas
-                    </span>
-                  </div>
-                </div>
-              </Reveal>
+      <InnerDoc
+        title={<>{lang==="en"?"Our ":"Nos "}<em>{lang==="en"?"projects":"projets"}</em></>}
+        crumbs={[{ label: lang==="en"?"Projects":"Projets" }]}
+        heroImage={IMAGES.heroProjects}
+        lead={lang==="en" ? "Concrete missions delivered for public and private organizations in Congo." : "Des missions concrètes menées auprès d'organisations publiques et privées au Congo."}
+        aside={[{href:"#projets",label:lang==="en"?"Recent work":"Projets récents"}]}
+        cta={{ text: lang==="en"?"Want to discuss your project?":"Vous souhaitez discuter de votre projet ?", to:"/contact", label: lang==="en"?"Get in touch":"Nous contacter" }}
+      >
+        <Reveal><div className="doc-section" id="projets">
+          <p className="crumbs-label" style={{color:"var(--text-light)"}}>{lang==="en"?"Recent work":"Projets récents"}</p>
+          <h2>{lang==="en"?"Browse our recent projects":"Parcourez nos projets récents"}</h2>
+          <div className="doc-cards">
+            {PROJECTS.map((p,i)=> (
+              <div className="doc-card" key={i}>
+                <p className="crumbs-label" style={{color:"var(--text-light)", marginBottom:8}}>{p.tag}</p>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+                <span className="link-more" style={{marginTop:12, display:"inline-flex"}}><ArrowUpRight size={15} /> {lang==="en"?"Case study":"Étude de cas"}</span>
+              </div>
             ))}
           </div>
-          <div style={{ textAlign: "center", marginTop: 56 }}>
-            <Reveal>
-              <Link to="/contact" className="btn">
-                <span className="btn-inner">Discuter de votre projet</span>
-                <span className="btn-arrow"><ArrowRight size={16} /></span>
-              </Link>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
+        </div></Reveal>
+      </InnerDoc>
       <CtaSection />
       <Newsletter />
     </>

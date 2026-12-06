@@ -1,36 +1,31 @@
-import PageHero from "../components/PageHero";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import Reveal from "../components/Reveal";
-import SectionHead from "../components/SectionHead";
+import InnerDoc from "../components/InnerDoc";
 import FaqList from "../components/FaqList";
-import CtaSection from "../components/CtaSection";
 import Newsletter from "../components/Newsletter";
 import { useContent } from "../context/ContentContext";
+import { useLang } from "../context/LangContext";
 
 export default function FAQ() {
   const { content: { FAQS, IMAGES } } = useContent();
+  const { t, lang } = useLang();
   return (
     <>
-      <PageHero
-        title={<>Questions <em>fréquentes</em></>}
-        crumbs={[{ label: "Pages" }, { label: "FAQ" }]}
-        image={IMAGES.heroFaq}
-      />
-
-      <section className="section">
-        <div className="container">
-          <SectionHead
-            center
-            tag="FAQ"
-            title="Tout ce que vous devez savoir"
-            text="Trouvez des réponses claires aux questions les plus courantes sur nos services, notre processus et nos solutions."
-          />
-          <Reveal>
-            <FaqList items={FAQS} />
-          </Reveal>
-        </div>
-      </section>
-
-      <CtaSection />
+      <InnerDoc
+        title={<>{lang==="en"?"Frequently asked ":"Questions "}<em>{lang==="en"?"questions":"fréquentes"}</em></>}
+        crumbs={[{ label: "FAQ" }]}
+        heroImage={IMAGES.heroFaq}
+        lead={lang==="en" ? "Clear answers to the most common questions about our services, process and membership." : "Des réponses claires aux questions les plus courantes sur nos services, notre méthode et l'adhésion."}
+        aside={[{href:"#faq",label:"FAQ"}]}
+        cta={{ text: lang==="en"?"Still have a question?":"Vous avez encore une question ?", to:"/contact", label:t("common.contactUs") }}
+      >
+        <Reveal><div className="doc-section" id="faq">
+          <p className="crumbs-label" style={{color:"var(--text-light)"}}>FAQ</p>
+          <h2>{lang==="en"?"Everything you need to know":"Tout ce que vous devez savoir"}</h2>
+          <FaqList items={FAQS} />
+        </div></Reveal>
+      </InnerDoc>
       <Newsletter />
     </>
   );

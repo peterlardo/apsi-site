@@ -4,17 +4,20 @@ import App from "./App";
 import { AuthProvider } from "./context/AuthContext";
 import { ContentProvider } from "./context/ContentContext";
 import { CookieConsentProvider } from "./context/CookieConsentContext";
+import { LangProvider } from "./context/LangContext";
 import "./styles/global.css";
 import "./admin/admin.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <AuthProvider>
-      <ContentProvider>
-        <CookieConsentProvider>
-          <App />
-        </CookieConsentProvider>
-      </ContentProvider>
-    </AuthProvider>
+    <LangProvider>
+      <AuthProvider>
+        <ContentProvider>
+          <CookieConsentProvider>
+            <App />
+          </CookieConsentProvider>
+        </ContentProvider>
+      </AuthProvider>
+    </LangProvider>
   </StrictMode>
 );

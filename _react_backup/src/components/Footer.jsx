@@ -2,33 +2,22 @@ import { Link } from "react-router-dom";
 import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin, ShieldCheck } from "lucide-react";
 import Logo from "./Logo";
 import { useContent } from "../context/ContentContext";
-
-const SERVICE_LINKS = [
-  { label: "Audit & conformité", path: "/services" },
-  { label: "Tests d'intrusion", path: "/services" },
-  { label: "Gouvernance des risques", path: "/services" },
-  { label: "Formation & sensibilisation", path: "/services" },
-  { label: "Réponse aux incidents", path: "/services" },
-];
-
-const LEGAL_LINKS = [
-  { label: "Politique de confidentialité", path: "/politique-confidentialite" },
-  { label: "Gestion des cookies", path: "/cookies" },
-  { label: "Mentions légales", path: "/mentions-legales" },
-];
+import { useLang } from "../context/LangContext";
 
 export default function Footer() {
   const { content: { COMPANY } } = useContent();
+  const { t } = useLang();
+  const serviceLinks = t("footer.serviceLinks");
+  const legalLinks = t("footer.legalLinks");
+  const legalPaths = ["/politique-confidentialite", "/cookies", "/mentions-legales"];
+
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-grid">
           <div className="footer-about">
             <Logo />
-            <p>
-              Chez APSI-CG, nous croyons que la sécurité de l'information doit être plus qu'une simple
-              conformité — elle doit protéger vos données, votre réputation et votre croissance durable.
-            </p>
+            <p>{t("footer.about")}</p>
             <div className="socials">
               <a href="#" aria-label="Facebook"><Facebook size={14} /></a>
               <a href="#" aria-label="Twitter"><Twitter size={14} /></a>
@@ -36,61 +25,34 @@ export default function Footer() {
               <a href="#" aria-label="Instagram"><Instagram size={14} /></a>
             </div>
           </div>
-
           <div>
-            <h4>Services</h4>
+            <h4>{t("footer.services")}</h4>
             <ul className="footer-links">
-              {SERVICE_LINKS.map((l, i) => (
-                <li key={i}><Link to={l.path}>{l.label}</Link></li>
-              ))}
+              {serviceLinks.map((l, i) => (<li key={i}><Link to="/services">{l}</Link></li>))}
             </ul>
           </div>
-
           <div>
-            <h4>Juridique</h4>
+            <h4>{t("footer.legal")}</h4>
             <ul className="footer-links">
-              {LEGAL_LINKS.map((l, i) => (
-                <li key={i}><Link to={l.path}>{l.label}</Link></li>
-              ))}
+              {legalLinks.map((l, i) => (<li key={i}><Link to={legalPaths[i]}>{l}</Link></li>))}
               <li>
-                <button type="button" className="footer-cookie-btn" onClick={() => {
-                  const ev = new Event("open-cookie-manager");
-                  window.dispatchEvent(ev);
-                }}>Gestion des cookies</button>
+                <button type="button" className="footer-cookie-btn" onClick={() => window.dispatchEvent(new Event("open-cookie-manager"))}>{t("footer.cookieMgmt")}</button>
               </li>
             </ul>
           </div>
-
           <div>
-            <h4>Contact</h4>
+            <h4>{t("footer.contact")}</h4>
             <ul className="footer-contact">
-              <li>
-                <Mail size={17} />
-                <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
-              </li>
-              <li>
-                <Phone size={17} />
-                <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`}>{COMPANY.phone}</a>
-              </li>
-              <li>
-                <MapPin size={17} />
-                <span>
-                  {COMPANY.address}
-                  <br />
-                  {COMPANY.city}
-                </span>
-              </li>
+              <li><Mail size={17} /><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
+              <li><Phone size={17} /><a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`}>{COMPANY.phone}</a></li>
+              <li><MapPin size={17} /><span>{COMPANY.address}<br />{COMPANY.city}</span></li>
             </ul>
           </div>
         </div>
-
         <div className="footer-bottom">
-          <span>
-            © {new Date().getFullYear()} <b>APSI-CG</b> — Tous droits réservés
-          </span>
+          <span>© {new Date().getFullYear()} <b>APSI-CG</b> - {t("footer.rights")}</span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <ShieldCheck size={14} style={{ color: "var(--lime-400)" }} /> Association des Professionnels de la
-            Sécurité de l'Information du Congo
+            <ShieldCheck size={14} style={{ color: "var(--lime-400)" }} /> {t("footer.tagline")}
           </span>
         </div>
       </div>

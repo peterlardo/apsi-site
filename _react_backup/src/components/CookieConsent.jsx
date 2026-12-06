@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { useCookieConsent } from "../context/CookieConsentContext";
+import { useLang } from "../context/LangContext";
 
 export default function CookieConsent() {
   const { consent, hasChoice, categories, acceptAll, rejectAll, saveConsent, openManager, managerOpen, closeManager } = useCookieConsent();
+  const { t } = useLang();
   const [draft, setDraft] = useState(consent);
 
   useEffect(() => {
@@ -18,10 +20,9 @@ export default function CookieConsent() {
       <div className="consent-panel__backdrop" onClick={closeManager} />
       <div className="consent-panel__content" role="dialog" aria-labelledby="consent-title" aria-modal="true">
         <div className="consent-panel__head">
-          <h2 id="consent-title">Gestion de vos choix de cookies</h2>
+          <h2 id="consent-title">{t("cookieConsent.managerTitle")}</h2>
           <p className="consent-panel__sub">
-            Nous utilisons des cookies et technologies similaires pour mesurer l'audience et personnaliser
-            la publicité. Vous pouvez choisir ce qui vous convient.
+            {t("cookieConsent.managerSub")}
           </p>
         </div>
 
@@ -40,10 +41,10 @@ export default function CookieConsent() {
                   }}
                 />
                 <span className="consent-cat__label">
-                  <strong>{c.label}</strong>
-                  {c.essential && <span className="consent-badge">Toujours activé</span>}
+                  <strong>{t(`cookieConsent.cats.${c.key}.label`)}</strong>
+                  {c.essential && <span className="consent-badge">{t("cookieConsent.alwaysOn")}</span>}
                 </span>
-                <p className="consent-cat__desc">{c.description}</p>
+                <p className="consent-cat__desc">{t(`cookieConsent.cats.${c.key}.desc`)}</p>
               </label>
             );
           })}
@@ -51,13 +52,13 @@ export default function CookieConsent() {
 
         <div className="consent-panel__foot">
           <div className="consent-panel__actions">
-            <button className="btn btn--sm btn--outline" onClick={() => { setDraft({ necessary: true, analytics: false, marketing: false }); }}>Tout refuser</button>
-            <button className="btn btn--sm btn--outline" onClick={() => { setDraft({ necessary: true, analytics: true, marketing: true }); }}>Tout accepter</button>
+            <button className="btn btn--sm btn--outline" onClick={() => { setDraft({ necessary: true, analytics: false, marketing: false }); }}>{t("cookieConsent.rejectAll")}</button>
+            <button className="btn btn--sm btn--outline" onClick={() => { setDraft({ necessary: true, analytics: true, marketing: true }); }}>{t("cookieConsent.acceptAll")}</button>
             <button
               className="btn btn--sm"
               onClick={() => saveConsent({ ...draft, necessary: true })}
             >
-              Enregistrer mes choix
+              {t("cookieConsent.save")}
             </button>
           </div>
         </div>
@@ -73,16 +74,17 @@ export default function CookieConsent() {
         <div className="cookie-banner__text">
           <span className="cookie-banner__icon">🍪</span>
           <p>
-            Nous utilisons des cookies nécessaires au fonctionnement du site ainsi que des cookies de mesure
-            d'audience et de publicité, conformément à notre{" "}
-            <a href={`${import.meta.env.BASE_URL}cookies`} className="underline">politique Cookies</a> et{" "}
-            <a href={`${import.meta.env.BASE_URL}politique-confidentialite`} className="underline">confidentialité</a>.
+            {t("cookieConsent.bannerPre")}
+            <a href={`${import.meta.env.BASE_URL}cookies`} className="underline">{t("cookieConsent.bannerLink1")}</a>
+            {t("cookieConsent.bannerMid")}
+            <a href={`${import.meta.env.BASE_URL}politique-confidentialite`} className="underline">{t("cookieConsent.bannerLink2")}</a>
+            {t("cookieConsent.bannerPost")}
           </p>
         </div>
         <div className="cookie-banner__actions">
-          <button className="btn btn--sm" onClick={acceptAll}>Tout accepter</button>
-          <button className="btn btn--sm btn--outline" onClick={rejectAll}>Tout refuser</button>
-          <button className="btn btn--sm btn--outline" onClick={openManager}>Gérer</button>
+          <button className="btn btn--sm" onClick={acceptAll}>{t("cookieConsent.acceptAll")}</button>
+          <button className="btn btn--sm btn--outline" onClick={rejectAll}>{t("cookieConsent.rejectAll")}</button>
+          <button className="btn btn--sm btn--outline" onClick={openManager}>{t("cookieConsent.manage")}</button>
         </div>
       </div>
     </div>

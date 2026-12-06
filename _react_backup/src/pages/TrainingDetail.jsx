@@ -25,6 +25,7 @@ import {
   trainingKey,
   uniqueValues,
 } from "../data/trainingCatalog";
+import { useLang } from "../context/LangContext";
 
 const SIDEBAR_TRAININGS_LIMIT = 8;
 
@@ -40,6 +41,7 @@ const INITIAL_FORM = {
 
 export default function TrainingDetail() {
   const { slug } = useParams();
+  const { lang, t, pick } = useLang();
   const [trainings, setTrainings] = useState(FALLBACK_CATALOG);
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState(INITIAL_FORM);
@@ -61,7 +63,7 @@ export default function TrainingDetail() {
       .catch(() => {
         if (!mounted) return;
         setTrainings(FALLBACK_CATALOG);
-        setStatus({ type: "warning", message: "Catalogue local affiché : la base de données n'est pas joignable." });
+        setStatus({ type: "warning", message: pick("Catalogue local affiché : la base de données n'est pas joignable.", "Local catalog displayed: the database is unreachable.") });
       })
       .finally(() => {
         if (mounted) setLoading(false);
@@ -106,7 +108,7 @@ export default function TrainingDetail() {
     if (!training) return;
 
     if (!form.consentRgpd) {
-      setStatus({ type: "error", message: "Le consentement au traitement de vos données est obligatoire." });
+      setStatus({ type: "error", message: pick("Le consentement au traitement de vos données est obligatoire.", "Consent to the processing of your data is required.") });
       return;
     }
 
@@ -127,7 +129,7 @@ export default function TrainingDetail() {
 
     try {
       await createTrainingRegistration(payload);
-      setStatus({ type: "success", message: `Inscription enregistrée pour ${training.title}.` });
+      setStatus({ type: "success", message: pick(`Inscription enregistrée pour ${training.title}.`, `Registration saved for ${training.title}.`) });
       setForm(INITIAL_FORM);
     } catch (err) {
       const saved = JSON.parse(localStorage.getItem("apsi-training-registrations") || "[]");
@@ -137,7 +139,7 @@ export default function TrainingDetail() {
       );
       setStatus({
         type: "warning",
-        message: err?.message || "Serveur indisponible : demande conservée localement.",
+        message: err?.message || pick("Serveur indisponible : demande conservée localement.", "Server unavailable: request saved locally."),
       });
     } finally {
       setSubmitting(false);
@@ -148,18 +150,18 @@ export default function TrainingDetail() {
     return (
       <>
         <PageHero
-          title={<>Formation <em>introuvable</em></>}
-          crumbs={[{ label: "Formations", path: "/formations" }, { label: "Introuvable" }]}
+          title={<>{lang === "en" ? <>Formation <em>not found</em></> : <>Formation <em>introuvable</em></>}</>}
+          crumbs={[{ label: t("nav.trainings"), path: "/formations" }, { label: pick("Introuvable", "Not found") }]}
           image={`${import.meta.env.BASE_URL}formations-header-watermark.png`}
           className="page-hero--formations"
         />
         <section className="section formations-section">
           <div className="container">
             <div className="training-empty">
-              <h3>Cette formation n'existe pas ou n'est plus publiée.</h3>
-              <p>Retournez au catalogue pour consulter les formations disponibles.</p>
+              <h3>{pick("Cette formation n'existe pas ou n'est plus publiée.", "This training does not exist or is no longer published.")}</h3>
+              <p>{pick("Retournez au catalogue pour consulter les formations disponibles.", "Return to the catalog to browse available trainings.")}</p>
               <Link className="training-choose training-detail-back" to="/formations">
-                <ArrowLeft size={16} /> Retour aux formations
+                <ArrowLeft size={16} /> {pick("Retour aux formations", "Back to trainings")}
               </Link>
             </div>
           </div>
@@ -173,8 +175,8 @@ export default function TrainingDetail() {
   return (
     <>
       <PageHero
-        title={<>{training?.title || "Détail formation"}</>}
-        crumbs={[{ label: "Formations", path: "/formations" }, { label: training?.title || "Détail" }]}
+        title={<>{training?.title || pick("Détail formation", "Training detail")}</>}
+        crumbs={[{ label: t("nav.trainings"), path: "/formations" }, { label: training?.title || pick("Détail", "Detail") }]}
         image={`${import.meta.env.BASE_URL}formations-header-watermark.png`}
         className="page-hero--formations"
       />
@@ -182,7 +184,7 @@ export default function TrainingDetail() {
       <section className="section formations-section training-detail-section">
         <div className="container">
           <Link className="link-more training-detail-back" to="/formations">
-            <ArrowLeft size={16} /> Retour aux formations
+            <ArrowLeft size={16} /> {pick("Retour aux formations", "Back to trainings")}
           </Link>
 
           <div className="training-detail-layout">
@@ -209,8 +211,8 @@ export default function TrainingDetail() {
                 <div className="training-register-head">
                   <span className="feature-icon"><CheckCircle2 size={28} strokeWidth={1.8} /></span>
                   <div>
-                    <span>Programme</span>
-                    <h3>Lire le programme de formation</h3>
+                    <span>{pick("Programme", "Program")}</span>
+                    <h3>{pick("Lire le programme de formation", "Read the training program")}</h3>
                   </div>
                 </div>
 
@@ -233,8 +235,8 @@ export default function TrainingDetail() {
                 <div className="training-register-head">
                   <span className="feature-icon"><UserRoundCheck size={28} strokeWidth={1.8} /></span>
                   <div>
-                    <span>Inscription</span>
-                    <h3>S'inscrire à cette formation</h3>
+                    <span>{pick("Inscription", "Registration")}</span>
+                    <h3>{pick("S'inscrire à cette formation", "Register for this training")}</h3>
                   </div>
                 </div>
 
@@ -246,7 +248,7 @@ export default function TrainingDetail() {
 
                 <form className="training-form training-form-grid" onSubmit={submitRegistration}>
                   <label>
-                    <span>Nom complet</span>
+                    <span>{pick("Nom complet", "Full name")}</span>
                     <input
                       type="text"
                       value={form.fullName}
@@ -255,7 +257,7 @@ export default function TrainingDetail() {
                     />
                   </label>
                   <label>
-                    <span>Email</span>
+                    <span>{pick("Email", "Email")}</span>
                     <input
                       type="email"
                       value={form.email}
@@ -264,7 +266,7 @@ export default function TrainingDetail() {
                     />
                   </label>
                   <label>
-                    <span>Téléphone</span>
+                    <span>{pick("Téléphone", "Phone")}</span>
                     <input
                       type="tel"
                       value={form.phone}
@@ -272,7 +274,7 @@ export default function TrainingDetail() {
                     />
                   </label>
                   <label>
-                    <span>Organisation</span>
+                    <span>{pick("Organisation", "Organization")}</span>
                     <input
                       type="text"
                       value={form.organization}
@@ -280,24 +282,24 @@ export default function TrainingDetail() {
                     />
                   </label>
                   <label>
-                    <span>Profil</span>
+                    <span>{pick("Profil", "Profile")}</span>
                     <select value={form.profile} onChange={(event) => updateForm("profile", event.target.value)}>
-                      <option>Professionnel</option>
-                      <option>Étudiant</option>
-                      <option>Entreprise</option>
-                      <option>Institution</option>
+                      <option value="Professionnel">{pick("Professionnel", "Professional")}</option>
+                      <option value="Étudiant">{pick("Étudiant", "Student")}</option>
+                      <option value="Entreprise">{pick("Entreprise", "Company")}</option>
+                      <option value="Institution">{pick("Institution", "Institution")}</option>
                     </select>
                   </label>
                   <label>
-                    <span>Formation choisie</span>
+                    <span>{pick("Formation choisie", "Selected training")}</span>
                     <input type="text" value={training?.title || ""} readOnly />
                   </label>
                   <label className="training-form-wide">
-                    <span>Message</span>
+                    <span>{pick("Message", "Message")}</span>
                     <textarea
                       value={form.notes}
                       onChange={(event) => updateForm("notes", event.target.value)}
-                      placeholder="Disponibilités, attentes ou besoin d'accompagnement"
+                      placeholder={pick("Disponibilités, attentes ou besoin d'accompagnement", "Availability, expectations or support needs")}
                     />
                   </label>
                   <label className="consent-checkbox consent-checkbox--inline">
@@ -308,21 +310,24 @@ export default function TrainingDetail() {
                       required
                     />
                     <span>
-                      J'accepte que mes données soient traitées pour mon inscription à la formation (RGPD).{" "}
-                      <a href={`${import.meta.env.BASE_URL}politique-confidentialite`} className="consent-link">En savoir plus</a>
+                      {pick(
+                        "J'accepte que mes données soient traitées pour mon inscription à la formation (RGPD).",
+                        "I agree that my data may be processed for my training registration (GDPR).",
+                      )}{" "}
+                      <a href={`${import.meta.env.BASE_URL}politique-confidentialite`} className="consent-link">{t("common.learnMore")}</a>
                     </span>
                   </label>
                   <button type="submit" className="btn btn--member training-submit" disabled={submitting || !trainingKey(training)}>
-                    <span className="btn-inner">{submitting ? "Enregistrement..." : "Envoyer l'inscription"}</span>
+                    <span className="btn-inner">{submitting ? pick("Enregistrement...", "Saving...") : pick("Envoyer l'inscription", "Submit registration")}</span>
                     <span className="btn-arrow"><ArrowRight size={16} /></span>
                   </button>
                 </form>
               </Reveal>
             </div>
 
-            <aside className="training-detail-sidebar" aria-label="Autres formations">
+            <aside className="training-detail-sidebar" aria-label={pick("Autres formations", "Other trainings")}>
               <div className="training-sidebar-head">
-                <h3>Autres formations</h3>
+                <h3>{pick("Autres formations", "Other trainings")}</h3>
                 <span>{visibleSidebarTrainings.length}/{filteredSidebarTrainings.length}</span>
               </div>
 
@@ -332,20 +337,20 @@ export default function TrainingDetail() {
                   type="search"
                   value={sidebarQuery}
                   onChange={(event) => setSidebarQuery(event.target.value)}
-                  placeholder="Nom de la formation"
-                  aria-label="Rechercher par nom de formation"
+                  placeholder={pick("Nom de la formation", "Training name")}
+                  aria-label={pick("Rechercher par nom de formation", "Search by training name")}
                 />
               </label>
 
               <div className="training-sidebar-filters">
                 <label>
-                  <span>Catégorie</span>
+                  <span>{pick("Catégorie", "Category")}</span>
                   <select value={sidebarCategory} onChange={(event) => setSidebarCategory(event.target.value)}>
                     {sidebarCategories.map((item) => <option key={item} value={item}>{item}</option>)}
                   </select>
                 </label>
                 <label>
-                  <span>Niveau</span>
+                  <span>{pick("Niveau", "Level")}</span>
                   <select value={sidebarLevel} onChange={(event) => setSidebarLevel(event.target.value)}>
                     {sidebarLevels.map((item) => <option key={item} value={item}>{item}</option>)}
                   </select>
@@ -353,13 +358,13 @@ export default function TrainingDetail() {
 
                 <button type="button" className="training-reset" onClick={resetSidebarFilters}>
                   <Filter size={15} />
-                  Réinitialiser
+                  {t("common.reset")}
                 </button>
               </div>
 
               <div className="training-sidebar-list">
                 {filteredSidebarTrainings.length === 0 ? (
-                  <p>Aucune formation ne correspond aux filtres.</p>
+                  <p>{pick("Aucune formation ne correspond aux filtres.", "No training matches the filters.")}</p>
                 ) : (
                   visibleSidebarTrainings.map((item) => (
                     <Link

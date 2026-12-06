@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { getSiteContent } from "../lib/api";
 import { getIcon } from "../lib/icons";
+import { useLang } from "./LangContext";
+import { CONTENT_EN } from "../data/contentEn";
 import {
   COMPANY,
   NAV_LINKS,
@@ -170,4 +172,26 @@ export function ContentProvider({ children }) {
 
 export function useContent() {
   return useContext(ContentContext);
+}
+
+// Même signature que useContent(), mais en anglais : pour chaque section
+// présente dans CONTENT_EN, un tableau est remplacé intégralement et un
+// objet est fusionné en superficiel (les champs non traduits — images,
+// slides, valeurs numériques — sont conservés depuis le contenu FR).
+export function useLocalizedContent() {
+  const base = useContent();
+  const { lang } = useLang();
+  const content = useMemo(() => {
+    if (lang !== "en") return base.content;
+    const overlay = resolveIcons(CONTENT_EN);
+    const out = { ...base.content };
+    for (const [key, en] of Object.entries(overlay)) {
+      if (!(key in out)) continue;
+      if (Array.isArray(en)) out[key] = en;
+      else if (isPlainObject(en) && isPlainObject(out[key])) out[key] = { ...out[key], ...en };
+      else out[key] = en;
+    }
+    return out;
+  }, [base.content, lang]);
+  return { content, loading: base.loading, refresh: base.refresh };
 }

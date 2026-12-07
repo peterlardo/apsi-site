@@ -2,11 +2,11 @@ import Reveal from "../components/Reveal";
 import InnerDoc from "../components/InnerDoc";
 import CtaSection from "../components/CtaSection";
 import Newsletter from "../components/Newsletter";
-import { useContent } from "../context/ContentContext";
+import { useLocalizedContent } from "../context/ContentContext";
 import { useLang } from "../context/LangContext";
 
 export default function Commissions() {
-  const { content: { COMMISSIONS, IMAGES } } = useContent();
+  const { content: { COMMISSIONS, IMAGES } } = useLocalizedContent();
   const { lang } = useLang();
   const titles = ["Training and certifications","Monitoring and research","Advocacy and institutional relations","Innovation and projects","Litigation and compliance","Communication and media"];
   const texts = [

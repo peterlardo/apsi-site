@@ -3,11 +3,11 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "../components/Reveal";
 import InnerDoc from "../components/InnerDoc";
 import Newsletter from "../components/Newsletter";
-import { useContent } from "../context/ContentContext";
+import { useLocalizedContent } from "../context/ContentContext";
 import { useLang } from "../context/LangContext";
 
 export default function Team() {
-  const { content: { TEAM, EXTRA_TEAM, IMAGES } } = useContent();
+  const { content: { TEAM, EXTRA_TEAM, IMAGES } } = useLocalizedContent();
   const { t, lang } = useLang();
   return (
     <>

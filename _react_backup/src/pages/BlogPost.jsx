@@ -5,14 +5,14 @@ import Reveal from "../components/Reveal";
 import InnerDoc from "../components/InnerDoc";
 import Newsletter from "../components/Newsletter";
 import { getBlogPost } from "../lib/api";
-import { useContent } from "../context/ContentContext";
+import { useLocalizedContent } from "../context/ContentContext";
 import { useLang } from "../context/LangContext";
 
 const INITIAL_COMMENT = { name: "", email: "", message: "" };
 
 export default function BlogPost() {
   const { slug } = useParams();
-  const { content: { IMAGES, BLOG_POSTS } } = useContent();
+  const { content: { IMAGES, BLOG_POSTS } } = useLocalizedContent();
   const { lang } = useLang();
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);

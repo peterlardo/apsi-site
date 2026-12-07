@@ -3,12 +3,12 @@ import { Check, X, ArrowRight, Sparkles } from "lucide-react";
 import Reveal from "../components/Reveal";
 import InnerDoc from "../components/InnerDoc";
 import Newsletter from "../components/Newsletter";
-import { useContent } from "../context/ContentContext";
+import { useLocalizedContent } from "../context/ContentContext";
 import FaqList from "../components/FaqList";
 import { useLang } from "../context/LangContext";
 
 export default function Pricing() {
-  const { content: { PRICING, FAQS, IMAGES } } = useContent();
+  const { content: { PRICING, FAQS, IMAGES } } = useLocalizedContent();
   const { lang } = useLang();
   return (
     <>

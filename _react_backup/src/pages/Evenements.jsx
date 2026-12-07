@@ -5,14 +5,14 @@ import Reveal from "../components/Reveal";
 import InnerDoc from "../components/InnerDoc";
 import CtaSection from "../components/CtaSection";
 import Newsletter from "../components/Newsletter";
-import { useContent } from "../context/ContentContext";
+import { useLocalizedContent } from "../context/ContentContext";
 import { getEvents } from "../lib/api";
 import { useLang } from "../context/LangContext";
 
 const trunc = (s, n = 20) => { if (!s) return ""; const w = s.split(/\s+/); return w.length <= n ? s : w.slice(0, n).join(" ") + "."; };
 
 export default function Evenements() {
-  const { content: { EVENTS, IMAGES } } = useContent();
+  const { content: { EVENTS, IMAGES } } = useLocalizedContent();
   const { lang } = useLang();
   const [apiEvents, setApiEvents] = useState(null);
   const [sortBy, setSortBy] = useState("newest");

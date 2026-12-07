@@ -4,11 +4,11 @@ import Reveal from "../components/Reveal";
 import InnerDoc from "../components/InnerDoc";
 import CtaSection from "../components/CtaSection";
 import Newsletter from "../components/Newsletter";
-import { useContent } from "../context/ContentContext";
+import { useLocalizedContent } from "../context/ContentContext";
 import { useLang } from "../context/LangContext";
 
 export default function About() {
-  const { content: { MEMBER_BENEFITS, VALUES, IMAGES } } = useContent();
+  const { content: { MEMBER_BENEFITS, VALUES, IMAGES } } = useLocalizedContent();
   const { t, lang, pick } = useLang();
 
   const values = VALUES.map((v, i) => ({

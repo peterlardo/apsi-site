@@ -4,11 +4,11 @@ import Reveal from "../components/Reveal";
 import InnerDoc from "../components/InnerDoc";
 import CtaSection from "../components/CtaSection";
 import Newsletter from "../components/Newsletter";
-import { useContent } from "../context/ContentContext";
+import { useLocalizedContent } from "../context/ContentContext";
 import { useLang } from "../context/LangContext";
 
 export default function Services() {
-  const { content: { SERVICES, PROCESS, IMAGES } } = useContent();
+  const { content: { SERVICES, PROCESS, IMAGES } } = useLocalizedContent();
   const { t, lang, pick } = useLang();
 
   const services = SERVICES.map((s, i) => ({

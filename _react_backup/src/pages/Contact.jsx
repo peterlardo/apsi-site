@@ -3,12 +3,12 @@ import { Send } from "lucide-react";
 import Reveal from "../components/Reveal";
 import InnerDoc from "../components/InnerDoc";
 import Newsletter from "../components/Newsletter";
-import { useContent } from "../context/ContentContext";
+import { useLocalizedContent } from "../context/ContentContext";
 import { contactApi } from "../lib/api";
 import { useLang } from "../context/LangContext";
 
 export default function Contact() {
-  const { content: { CONTACT_CARDS, IMAGES } } = useContent();
+  const { content: { CONTACT_CARDS, IMAGES } } = useLocalizedContent();
   const { t, lang } = useLang();
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", consent_contact: false, consent_newsletter: false });
   const [status, setStatus] = useState(null);

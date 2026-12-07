@@ -4,14 +4,14 @@ import { ArrowRight, Calendar } from "lucide-react";
 import Reveal from "../components/Reveal";
 import InnerDoc from "../components/InnerDoc";
 import Newsletter from "../components/Newsletter";
-import { useContent } from "../context/ContentContext";
+import { useLocalizedContent } from "../context/ContentContext";
 import { getSiteContent } from "../lib/api";
 import { useLang } from "../context/LangContext";
 
 const trunc = (s, n = 20) => { if (!s) return ""; const w = s.split(/\s+/); return w.length <= n ? s : w.slice(0, n).join(" ") + "."; };
 
 export default function Blog() {
-  const { content: { BLOG_POSTS, IMAGES } } = useContent();
+  const { content: { BLOG_POSTS, IMAGES } } = useLocalizedContent();
   const { lang } = useLang();
   const [apiPosts, setApiPosts] = useState(null);
   useEffect(() => { getSiteContent().then((data) => { if (data && Array.isArray(data.blog) && data.blog.length > 0) setApiPosts(data.blog); }).catch(() => {}); }, []);

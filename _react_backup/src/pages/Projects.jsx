@@ -4,11 +4,11 @@ import Reveal from "../components/Reveal";
 import InnerDoc from "../components/InnerDoc";
 import CtaSection from "../components/CtaSection";
 import Newsletter from "../components/Newsletter";
-import { useContent } from "../context/ContentContext";
+import { useLocalizedContent } from "../context/ContentContext";
 import { useLang } from "../context/LangContext";
 
 export default function Projects() {
-  const { content: { PROJECTS, IMAGES } } = useContent();
+  const { content: { PROJECTS, IMAGES } } = useLocalizedContent();
   const { lang } = useLang();
   return (
     <>

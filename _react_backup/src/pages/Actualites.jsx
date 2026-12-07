@@ -4,14 +4,14 @@ import { ArrowRight, Calendar, Search } from "lucide-react";
 import Reveal from "../components/Reveal";
 import InnerDoc from "../components/InnerDoc";
 import Newsletter from "../components/Newsletter";
-import { useContent } from "../context/ContentContext";
+import { useLocalizedContent } from "../context/ContentContext";
 import { useLang } from "../context/LangContext";
 
 const FILTER_ALL = "Toutes";
 const POSTS_PER_PAGE = 8;
 
 export default function Actualites() {
-  const { content: { BLOG_POSTS, IMAGES } } = useContent();
+  const { content: { BLOG_POSTS, IMAGES } } = useLocalizedContent();
   const { lang } = useLang();
   const posts = BLOG_POSTS || [];
   const [query, setQuery] = useState("");

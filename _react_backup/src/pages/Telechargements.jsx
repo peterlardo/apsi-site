@@ -5,7 +5,7 @@ import Reveal from "../components/Reveal";
 import InnerDoc from "../components/InnerDoc";
 import CtaSection from "../components/CtaSection";
 import Newsletter from "../components/Newsletter";
-import { useContent } from "../context/ContentContext";
+import { useLocalizedContent } from "../context/ContentContext";
 import { getDownloads, verifyMember, downloadFileBlob } from "../lib/api";
 import { useLang } from "../context/LangContext";
 
@@ -14,7 +14,7 @@ function getIcon(name) { return LucideIcons[name] || LucideIcons.FileText; }
 function formatSize(bytes) { if (!bytes) return ""; if (bytes < 1024) return bytes + " o"; if (bytes < 1048576) return (bytes / 1024).toFixed(0) + " Ko"; return (bytes / 1048576).toFixed(1) + " Mo"; }
 
 export default function Telechargements() {
-  const { content: { DOWNLOADS, IMAGES } } = useContent();
+  const { content: { DOWNLOADS, IMAGES } } = useLocalizedContent();
   const { lang } = useLang();
   const [apiDownloads, setApiDownloads] = useState(null);
   const [query, setQuery] = useState("");

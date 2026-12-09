@@ -46,7 +46,7 @@ export default function Actualites() {
           <h2>{lang==="en"?"Follow our latest news":"Suivez nos dernières nouvelles"}</h2>
           <div className="act-toolbar">
             <label className="act-search"><Search size={18} />
-              <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder={lang==="en"?"Search news":"Rechercher une actualité"} aria-label="Search" />
+              <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder={lang==="en"?"Search news":"Rechercher une actualité"} aria-label={lang==="en"?"Search":"Rechercher"} />
             </label>
             <div className="act-filters">
               {categories.map((cat) => (<button key={cat} className={`act-tag${category === cat ? " act-tag--active" : ""}`} onClick={() => { setCategory(cat); setPage(1); }}>{cat}</button>))}

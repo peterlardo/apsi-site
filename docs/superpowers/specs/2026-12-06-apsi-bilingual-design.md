@@ -30,7 +30,7 @@ Le site (SPA React servie depuis `dist/` via Apache, alias `/apsi-site`) a une f
 - `src/data/contentEn.js` — overlay EN des sections de contenu.
 
 **Modifiés :**
-- `src/context/LangContext.jsx` — + clé `lang.label` ; + groupes `home`, `training` (détail), `cta`, `cookies`, `legal` (mentions légales), `privacy` (politique de confidentialité), `cookieConsent` ; enrichir `sections` existant si besoin.
+- `src/context/LangContext.jsx` — + clé `lang.label` ; + groupes `cta`, `cookieConsent` (+ `cats.*`) ; enrichir `sections` existant si besoin. **Livré** : les groupes annoncés `home`, `training`, `cookies`, `legal`, `privacy` ont été remplacés en exécution par des ternaires `lang === "en"` / `pick()` dans les pages concernées (équivalent fonctionnel, 0 clé `t()` orpheline) — ne pas chercher `t("privacy.*")`.
 - `src/context/ContentContext.jsx` — + `useLocalizedContent()`.
 - `src/pages/Home.jsx` — tous les textes en dur (héros, à-propos, projets, services, process, partenaires, blog) + alt/aria via `t()`/`CONTENT_EN`.
 - `src/pages/TrainingDetail.jsx` — intégralité des textes UI.

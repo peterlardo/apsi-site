@@ -46,6 +46,7 @@ export default function TrainingDetail() {
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState(INITIAL_FORM);
   const [status, setStatus] = useState({ type: "", message: "" });
+  const [catalogFallback, setCatalogFallback] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [sidebarQuery, setSidebarQuery] = useState("");
   const [sidebarCategory, setSidebarCategory] = useState(FILTER_ALL);
@@ -63,7 +64,7 @@ export default function TrainingDetail() {
       .catch(() => {
         if (!mounted) return;
         setTrainings(FALLBACK_CATALOG);
-        setStatus({ type: "warning", message: pick("Catalogue local affiché : la base de données n'est pas joignable.", "Local catalog displayed: the database is unreachable.") });
+        setCatalogFallback(true);
       })
       .finally(() => {
         if (mounted) setLoading(false);
@@ -240,9 +241,9 @@ export default function TrainingDetail() {
                   </div>
                 </div>
 
-                {status.message && (
-                  <div className={`training-status${status.type === "warning" ? " training-status--warning" : ""}`}>
-                    {status.message}
+                {(status.message || catalogFallback) && (
+                  <div className={`training-status${catalogFallback ? " training-status--warning" : ""}`}>
+                    {catalogFallback ? pick("Catalogue local affiché : la base de données n'est pas joignable.", "Local catalog displayed: the database is unreachable.") : status.message}
                   </div>
                 )}
 

@@ -32,11 +32,23 @@ const translations = {
 const LangContext = createContext(null);
 
 export function LangProvider({ children }) {
-  const [lang, setLang] = useState(() => localStorage.getItem("apsi-lang") || "fr");
-  useEffect(() => { localStorage.setItem("apsi-lang", lang); document.documentElement.lang = lang; }, [lang]);
+  const [lang, setLang] = useState(() => {
+    try { return localStorage.getItem("apsi-lang") || "fr"; } catch { return "fr"; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem("apsi-lang", lang); } catch {}
+    document.documentElement.lang = lang;
+  }, [lang]);
   const value = useMemo(() => {
     const dict = translations[lang] || translations.fr;
-    const t = (path) => path.split(".").reduce((o, k) => (o && o[k] != null ? o[k] : null), dict) ?? path;
+    const t = (path) => {
+      const resolved = path.split(".").reduce((o, k) => (o && o[k] != null ? o[k] : null), dict);
+      if (resolved == null) {
+        if (import.meta.env.DEV) console.warn(`[i18n] missing key: ${path} (${lang})`);
+        return path;
+      }
+      return resolved;
+    };
     const pick = (fr, en) => (lang === "en" ? (en ?? fr) : fr);
     return { lang, setLang, t, pick, toggle: () => setLang((l) => (l === "fr" ? "en" : "fr")) };
   }, [lang]);

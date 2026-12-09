@@ -59,7 +59,7 @@ export default function Telechargements() {
             <div className="dl-member-bar"><span>{lang==="en"?"Signed-in member:":"Membre connecté :"} <strong>{verifiedMember.first_name} {verifiedMember.last_name}</strong></span><button onClick={() => { setVerifiedMember(null); setMemberCode(""); sessionStorage.removeItem("apsi_member_code"); }}>{lang==="en"?"Sign out":"Déconnexion"}</button></div>
           )}
           <div className="dl-toolbar">
-            <label className="dl-search"><Search size={18} /><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={lang==="en"?"Search a document":"Rechercher un document"} aria-label="Search" /></label>
+            <label className="dl-search"><Search size={18} /><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={lang==="en"?"Search a document":"Rechercher un document"} aria-label={lang==="en"?"Search":"Rechercher"} /></label>
             <div className="dl-filters">{categories.map((cat) => (<button key={cat} className={`dl-tag${category === cat ? " dl-tag--active" : ""}`} onClick={() => setCategory(cat)}>{cat}</button>))}</div>
           </div>
           <div className="dl-grid">

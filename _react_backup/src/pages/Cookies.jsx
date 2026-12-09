@@ -14,6 +14,7 @@ const COOKIES = [
     type: "Nécessaire",
     typeEn: "Necessary",
     duration: "1 an",
+    durationEn: "1 year",
     icon: ShieldCheck,
   },
   {
@@ -24,6 +25,7 @@ const COOKIES = [
     type: "Analyse",
     typeEn: "Analytics",
     duration: "2 ans",
+    durationEn: "2 years",
     icon: BarChart2,
   },
   {
@@ -34,6 +36,7 @@ const COOKIES = [
     type: "Marketing",
     typeEn: "Marketing",
     duration: "2 ans / 24h",
+    durationEn: "2 years / 24h",
     icon: Target,
   },
 ];
@@ -82,7 +85,7 @@ export default function Cookies() {
                     </td>
                     <td>{lang === "en" ? c.purposeEn : c.purpose}</td>
                     <td>{lang === "en" ? c.typeEn : c.type}</td>
-                    <td>{c.duration}</td>
+                    <td>{lang === "en" ? c.durationEn : c.duration}</td>
                   </tr>
                 ))}
               </tbody>

@@ -150,7 +150,7 @@ export default function TrainingDetail() {
     return (
       <>
         <PageHero
-          title={<>{lang === "en" ? <>Formation <em>not found</em></> : <>Formation <em>introuvable</em></>}</>}
+          title={<>{lang === "en" ? <>Training <em>not found</em></> : <>Formation <em>introuvable</em></>}</>}
           crumbs={[{ label: t("nav.trainings"), path: "/formations" }, { label: pick("Introuvable", "Not found") }]}
           image={`${import.meta.env.BASE_URL}formations-header-watermark.png`}
           className="page-hero--formations"

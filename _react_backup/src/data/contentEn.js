@@ -341,7 +341,7 @@ export const CONTENT_EN = {
       icon: "Mail",
       title: "Write to us",
       lines: ["contact@apsi-cg.org"],
-      href: "mailto:contact@apsi.cg",
+      href: "mailto:contact@apsi-cg.org",
     },
     {
       icon: "Phone",

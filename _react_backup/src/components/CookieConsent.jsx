@@ -13,6 +13,13 @@ export default function CookieConsent() {
     return () => window.removeEventListener("open-cookie-manager", handler);
   }, [openManager]);
 
+  // Re-sync the draft with the stored consent each time the manager opens,
+  // otherwise the panel shows (and would save back) the mount-time defaults.
+  useEffect(() => {
+    if (managerOpen) setDraft(consent);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [managerOpen]);
+
   if (hasChoice && !managerOpen) return null;
 
   const renderManager = () => (

@@ -49,9 +49,9 @@ export default function MentionsLegales() {
             <h2>{pick("Hébergeur", "Hosting provider")}</h2>
             <table className="legal-table">
               <tbody>
-                <tr><th>{pick("Hébergeur", "Hosting provider")}</th><td>O2SWITCH — Siège social : 222-224 Boulevard Gustave Flaubert, 63000 Clermont-Ferrand, France — RCS Clermont-Ferrand 510 909 807 — {pick("tél.", "tel.")} 04 44 44 60 40 — <a href="https://www.o2switch.fr" target="_blank" rel="noreferrer">o2switch.fr</a></td></tr>
-                <tr><th>{pick("CDN / Protection (sous-traitant)", "CDN / Protection (processor)")}</th><td>Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, USA — <a href="https://www.cloudflare.com" target="_blank" rel="noreferrer">cloudflare.com</a> — DPF et CCT</td></tr>
-                <tr><th>{pick("Maintenance", "Maintenance")}</th><td>EROSIS-CONSEIL, Rép. du Congo</td></tr>
+                <tr><th>{pick("Hébergeur", "Hosting provider")}</th><td>O2SWITCH — {pick("Siège social : 222-224 Boulevard Gustave Flaubert, 63000 Clermont-Ferrand, France", "Registered office: 222-224 Boulevard Gustave Flaubert, 63000 Clermont-Ferrand, France")} — RCS Clermont-Ferrand 510 909 807 — {pick("tél.", "tel.")} 04 44 44 60 40 — <a href="https://www.o2switch.fr" target="_blank" rel="noreferrer">o2switch.fr</a></td></tr>
+                <tr><th>{pick("CDN / Protection (sous-traitant)", "CDN / Protection (processor)")}</th><td>Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, USA — <a href="https://www.cloudflare.com" target="_blank" rel="noreferrer">cloudflare.com</a> — {pick("DPF et CCT", "DPF and SCCs")}</td></tr>
+                <tr><th>{pick("Maintenance", "Maintenance")}</th><td>{pick("EROSIS-CONSEIL, Rép. du Congo", "EROSIS-CONSEIL, Rep. of Congo")}</td></tr>
                 <tr><th>{pick("Messagerie", "Messaging")}</th><td>O2SWITCH, France</td></tr>
                 <tr><th>{pick("Directeur de la publication", "Publisher")}</th><td>Murphy SEMO</td></tr>
               </tbody>

@@ -30,6 +30,8 @@ import {
   HERO,
   COMMISSIONS,
   EVENTS,
+  CYBER_FEATURED,
+  CYBER_EVENTS,
   CONTACT_CARDS,
   DOWNLOADS,
 } from "../data/content";
@@ -61,6 +63,8 @@ const DEFAULTS = {
   HERO,
   COMMISSIONS,
   EVENTS,
+  CYBER_FEATURED,
+  CYBER_EVENTS,
   CONTACT_CARDS,
   DOWNLOADS,
 };
@@ -91,6 +95,8 @@ const SECTION_TO_KEY = {
   trainings: "TRAININGS",
   commissions: "COMMISSIONS",
   events: "EVENTS",
+  cyber_featured: "CYBER_FEATURED",
+  cyber_events: "CYBER_EVENTS",
   contact_cards: "CONTACT_CARDS",
   downloads: "DOWNLOADS",
   blog_categories: "BLOG_CATEGORIES",

@@ -721,6 +721,61 @@ export const EVENTS = [
   },
 ];
 
+export const CYBER_FEATURED = {
+  icon: ShieldCheck,
+  year: "2027",
+  category: "Événement phare",
+  title: "Cyber Immersion 2027",
+  day: "25",
+  month: "Février",
+  dateLabel: "Jeudi 25 février 2027 · 08h00 – 18h00",
+  place: "Brazzaville, Congo",
+  text: "Une journée pour comprendre, contrer et gouverner les risques cyber, y compris ceux liés à l'IA.",
+  points: [
+    "Ateliers pratiques",
+    "Cyber Crisis Arena",
+    "Panel Cyber Experts Arena",
+    "Participation gratuite sur candidature",
+  ],
+  primary: { label: "Participer", to: "/contact" },
+  secondary: { label: "En savoir plus", to: "/evenements" },
+};
+
+export const CYBER_EVENTS = [
+  {
+    icon: Users,
+    category: "Rencontres",
+    title: "Rencontres mensuelles",
+    date: "Chaque 1er jeudi du mois",
+    place: "Brazzaville",
+    text: "Échanges entre professionnels de la sécurité de l'information, retours d'expérience et veille collective.",
+  },
+  {
+    icon: Trophy,
+    category: "Compétition",
+    title: "Capture The Flag (CTF)",
+    date: "Deux fois par an",
+    place: "En ligne",
+    text: "Compétitions pratiques de cybersécurité ouvertes aux étudiants et aux professionnels.",
+  },
+  {
+    icon: CalendarDays,
+    category: "Conférence",
+    title: "Conférence annuelle APSI-CG",
+    date: "Chaque année",
+    place: "Brazzaville",
+    text: "Conférences, panels et ateliers avec des experts nationaux et internationaux.",
+  },
+  {
+    icon: MapPin,
+    category: "Sensibilisation",
+    title: "Ateliers de sensibilisation",
+    date: "Tout au long de l'année",
+    place: "Entreprises & écoles",
+    text: "Campagnes de sensibilisation aux risques numériques pour les organisations et le grand public.",
+  },
+];
+
 export const CONTACT_CARDS = [
   { icon: Mail, title: "Écrivez-nous", lines: [COMPANY.email], href: `mailto:${COMPANY.email}` },
   { icon: Phone, title: "Appelez-nous", lines: [COMPANY.phone, COMPANY.phoneAlt], href: `tel:${COMPANY.phone.replace(/\s/g, "")}` },

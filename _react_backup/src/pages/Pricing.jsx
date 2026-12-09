@@ -34,7 +34,7 @@ export default function Pricing() {
                   <ul className="price-feats">
                     {p.features.map((f, j) => (<li key={j}>{f.included ? <Check size={17} /> : <X size={17} className="lucide-x" />}<span style={f.included ? {} : { opacity: 0.55 }}>{f.text}</span></li>))}
                   </ul>
-                  <Link to="/contact" className={`btn ${p.featured ? "" : "btn--dark"}`}>
+                  <Link to="/devenir-membre" className={`btn ${p.featured ? "" : "btn--dark"}`}>
                     <span className="btn-inner">{p.featured ? (lang==="en"?"Join now":"Adhérer maintenant") : (lang==="en"?"Choose this plan":"Choisir cette formule")}</span>
                     <span className="btn-arrow"><ArrowRight size={16} /></span>
                   </Link>

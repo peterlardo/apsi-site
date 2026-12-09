@@ -41,7 +41,7 @@ export default function About() {
           ? "Founded in Brazzaville, the Association of Information Security Professionals of Congo (APSI-CG) brings together experts, researchers and practitioners committed to a safer digital ecosystem."
           : "Fondée à Brazzaville, l'Association des Professionnels de la Sécurité de l'Information du Congo (APSI-CG) réunit des experts, chercheurs et praticiens engagés pour un écosystème numérique plus sûr."}
         aside={[{ href: "#mission", label: lang === "en" ? "Mission & values" : "Mission et valeurs" }, { href: "#avantages", label: lang === "en" ? "Member benefits" : "Avantages membres" }, { href: "#engagement", label: lang === "en" ? "Our commitment" : "Notre engagement" }]}
-        cta={{ text: lang === "en" ? "Want to contribute to information security in Congo?" : "Vous souhaitez contribuer à la sécurité de l'information au Congo ?", to: "/contact", label: t("nav.member") }}
+        cta={{ text: lang === "en" ? "Want to contribute to information security in Congo?" : "Vous souhaitez contribuer à la sécurité de l'information au Congo ?", to: "/devenir-membre", label: t("nav.member") }}
       >
         <Reveal>
           <div className="doc-section" id="mission">

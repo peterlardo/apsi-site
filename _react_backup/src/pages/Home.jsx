@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import {
   Star, Phone, ArrowRight, Check, Award,
   ArrowUpRight, Users, Headset, CheckCircle2, ShieldCheck,
-  ChevronDown, ChevronUp,
+  Calendar, MapPin, ChevronDown, ChevronUp,
 } from "lucide-react";
 import Reveal from "../components/Reveal";
 import SectionHead from "../components/SectionHead";
@@ -62,6 +62,7 @@ export default function Home() {
       const {
     content: {
       COMPANY, FEATURES, SERVICES, PROJECTS, PROCESS, BRANDS, BLOG_POSTS, IMAGES, HERO_SLIDES, HERO,
+      CYBER_FEATURED, CYBER_EVENTS,
     },
   } = useLocalizedContent();
   const { lang, t, pick } = useLang();
@@ -302,6 +303,53 @@ export default function Home() {
                     ))}
                   </ul>
                 </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== CYBER IMMERSION ===== */}
+      <section className="section section--cyber">
+        <div className="container">
+          <SectionHead
+            row
+            tag={pick("Cyber Immersion", "Cyber Immersion")}
+            title={lang === "en" ? <>Our <strong>cyber</strong> events</> : <>Nos rendez-vous <strong>cyber</strong></>}
+            action={<Btn to="/evenements" className="btn--outline" small>{pick("Tous les événements", "All events")}</Btn>}
+          />
+          <Reveal>
+            <article className="event-feature">
+              <div className="event-feature__body">
+                <span className="event-feature__date"><b>{CYBER_FEATURED.day}</b><span>{CYBER_FEATURED.month}</span></span>
+                <span className="event-feature__category">{CYBER_FEATURED.category}</span>
+                <h3>{CYBER_FEATURED.title}</h3>
+                <p className="event-feature__meta"><Calendar size={15} /> {CYBER_FEATURED.dateLabel} <MapPin size={15} /> {CYBER_FEATURED.place}</p>
+                <p>{CYBER_FEATURED.text}</p>
+                <ul className="event-feature__points">
+                  {CYBER_FEATURED.points.map((pt, i) => (<li key={i}><Check size={15} /> {pt}</li>))}
+                </ul>
+                <div className="event-feature__actions">
+                  <Btn to={CYBER_FEATURED.primary.to} className="btn--teal">{CYBER_FEATURED.primary.label}</Btn>
+                  <Btn to={CYBER_FEATURED.secondary.to} className="btn--outline">{CYBER_FEATURED.secondary.label}</Btn>
+                </div>
+              </div>
+              <div className="event-feature__panel" aria-hidden="true">
+                <span>CYBER</span><span>IMMERSION</span><small>{CYBER_FEATURED.year}</small>
+              </div>
+            </article>
+          </Reveal>
+          <div className="events-grid">
+            {CYBER_EVENTS.map((e, i) => (
+              <Reveal key={i} delay={i * 90}>
+                <article className="event-card">
+                  <span className="event-card__icon"><e.icon size={22} strokeWidth={1.8} /></span>
+                  <span className="event-card__category">{e.category}</span>
+                  <h3>{e.title}</h3>
+                  <p className="event-card__meta"><Calendar size={14} /> {e.date}</p>
+                  <p className="event-card__meta"><MapPin size={14} /> {e.place}</p>
+                  <p>{e.text}</p>
+                </article>
               </Reveal>
             ))}
           </div>

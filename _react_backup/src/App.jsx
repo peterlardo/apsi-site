@@ -19,6 +19,10 @@ import Cookies from "./pages/Cookies";
 import MentionsLegales from "./pages/MentionsLegales";
 import Telechargements from "./pages/Telechargements";
 import Actualites from "./pages/Actualites";
+import DevenirMembre from "./pages/DevenirMembre";
+import ConfirmerAdhesion from "./pages/ConfirmerAdhesion";
+import Connexion from "./pages/Connexion";
+import EspaceMembre from "./pages/EspaceMembre";
 import Login from "./admin/Login";
 import ForgotPassword from "./admin/ForgotPassword";
 import ResetPassword from "./admin/ResetPassword";
@@ -53,6 +57,10 @@ export default function App() {
           <Route path="mentions-legales" element={<MentionsLegales />} />
           <Route path="telechargements" element={<Telechargements />} />
           <Route path="actualites" element={<Actualites />} />
+          <Route path="devenir-membre" element={<DevenirMembre />} />
+          <Route path="confirmer-adhesion" element={<ConfirmerAdhesion />} />
+          <Route path="connexion" element={<Connexion />} />
+          <Route path="espace-membre" element={<EspaceMembre />} />
           <Route path="*" element={<Home />} />
         </Route>
 

@@ -1,5 +1,6 @@
 import {
   Archive,
+  BadgeCheck,
   Calendar,
   Download,
   FilePenLine,
@@ -24,6 +25,7 @@ import Downloads from "./Downloads";
 import NewsletterAdmin from "./NewsletterAdmin";
 import FormationsAdmin from "./Formations";
 import Membres from "./Membres";
+import Adhesions from "./Adhesions";
 import Cotisations from "./Cotisations";
 import Archivage from "./Archivage";
 import Collaboratif from "./Collaboratif";
@@ -107,6 +109,13 @@ export const adminModules = [
     icon: UserPlus,
     path: "membres",
     element: <Membres />,
+  },
+  {
+    id: "adhesions",
+    label: "Adhésions",
+    icon: BadgeCheck,
+    path: "adhesions",
+    element: <Adhesions />,
   },
   {
     id: "cotisations",

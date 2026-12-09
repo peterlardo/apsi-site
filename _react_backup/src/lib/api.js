@@ -26,10 +26,23 @@ function emitAuthChange() {
 }
 
 export class ApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status, data = {}) {
     super(message);
     this.status = status;
+    this.data = data;
+    this.code = data.code || null;
   }
+}
+
+export function siteBase() {
+  if (typeof window === "undefined") return "";
+  return `${window.location.origin}${import.meta.env.BASE_URL}`;
+}
+
+function queryString(params = {}) {
+  return new URLSearchParams(
+    Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== "")
+  ).toString();
 }
 
 export async function apiFetch(path, { method = "GET", body, auth = true, retried = false } = {}) {
@@ -53,9 +66,59 @@ export async function apiFetch(path, { method = "GET", body, auth = true, retrie
   if (res.status === 204) return null;
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new ApiError(data.error || "Erreur serveur", res.status);
+    throw new ApiError(data.error || "Erreur serveur", res.status, data);
   }
   return data;
+}
+
+async function apiUpload(path, formData, { auth = true, retried = false } = {}) {
+  const res = await fetch(`${API_BASE}/api${path}`, {
+    method: "POST",
+    credentials: auth ? "include" : "omit",
+    headers: auth && accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+    body: formData,
+  });
+  if (res.status === 401 && auth && !retried) {
+    const refreshed = await tryRefresh();
+    if (refreshed) return apiUpload(path, formData, { auth, retried: true });
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new ApiError(data.error || "Erreur serveur", res.status, data);
+  }
+  return data;
+}
+
+async function apiBlob(path, { auth = true, retried = false } = {}) {
+  const res = await fetch(`${API_BASE}/api${path}`, {
+    credentials: auth ? "include" : "omit",
+    headers: auth && accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+  });
+  if (res.status === 401 && auth && !retried) {
+    const refreshed = await tryRefresh();
+    if (refreshed) return apiBlob(path, { auth, retried: true });
+  }
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new ApiError(data.error || "Téléchargement impossible", res.status, data);
+  }
+  return res;
+}
+
+export function saveBlobResponse(res, fallbackName) {
+  const disposition = res.headers.get("Content-Disposition") || "";
+  const match = disposition.match(/filename="?([^";]+)"?/i);
+  const name = match ? decodeURIComponent(match[1]) : fallbackName || "document";
+  return res.blob().then((blob) => {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  });
 }
 
 export async function getSiteContent() {
@@ -329,6 +392,38 @@ export const createInvoice = (data) => apiFetch("/invoices", { method: "POST", b
 export const updateInvoice = (id, data) =>
   apiFetch(`/invoices/${id}`, { method: "PUT", body: data });
 export const deleteInvoice = (id) => apiFetch(`/invoices/${id}`, { method: "DELETE" });
+
+// ===== Adhésions & espace membre =====
+export const adhesionsApi = {
+  catalog: () => apiFetch("/adhesions/features", { auth: false }),
+  submit: (formData) => apiUpload("/adhesions", formData, { auth: false }),
+  list: (params = {}) => {
+    const qs = queryString(params);
+    return apiFetch(`/adhesions${qs ? `?${qs}` : ""}`);
+  },
+  stats: () => apiFetch("/adhesions/stats"),
+  get: (id) => apiFetch(`/adhesions/${id}`),
+  update: (id, body) => apiFetch(`/adhesions/${id}`, { method: "PATCH", body }),
+  remove: (id) => apiFetch(`/adhesions/${id}`, { method: "DELETE" }),
+  documentBlob: (id, docId) => apiBlob(`/adhesions/${id}/documents/${docId}`),
+};
+
+export const memberApi = {
+  me: () => apiFetch("/member/me"),
+  downloads: () => apiFetch("/member/downloads"),
+  fileBlob: (id) => apiBlob(`/member/downloads/${id}/file`),
+};
+
+export const authApi = {
+  verifyEmail: (token) =>
+    apiFetch(`/auth/verify-email?token=${encodeURIComponent(token)}`, { auth: false }),
+  resendVerification: (email) =>
+    apiFetch("/auth/resend-verification", {
+      method: "POST",
+      auth: false,
+      body: { email, site_url: siteBase() },
+    }),
+};
 
 async function tryRefresh() {
   const res = await fetch(`${API_BASE}/api/auth/refresh`, {

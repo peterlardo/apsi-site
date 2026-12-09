@@ -19,7 +19,7 @@ export default function Login() {
     );
   }
   if (user) {
-    return <Navigate to="/admin" replace />;
+    return <Navigate to={user.role === "admin" ? "/admin" : "/espace-membre"} replace />;
   }
 
   async function handleSubmit(e) {
@@ -27,8 +27,8 @@ export default function Login() {
     setError("");
     setBusy(true);
     try {
-      await login(email.trim(), password);
-      navigate("/admin", { replace: true });
+      const account = await login(email.trim(), password);
+      navigate(account?.role === "admin" ? "/admin" : "/espace-membre", { replace: true });
     } catch (err) {
       setError(err.message || "Erreur de connexion");
     } finally {

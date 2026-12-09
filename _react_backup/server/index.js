@@ -23,6 +23,8 @@ import newsletterRouter from "./newsletter.js";
 import consentsRouter from "./consents.js";
 import downloadsRouter from "./downloads.js";
 import imagesRouter from "./images.js";
+import adhesionsRouter from "./adhesions.js";
+import memberAreaRouter from "./member-area.js";
 
 const app = new Hono();
 
@@ -55,6 +57,8 @@ app.route("/api/contact", contactRouter);
 app.route("/api/newsletter", newsletterRouter);
 app.route("/api/consents", consentsRouter);
 app.route("/api/downloads", downloadsRouter);
+app.route("/api/adhesions", adhesionsRouter);
+app.route("/api/member", memberAreaRouter);
 
 app.notFound((c) => c.json({ error: "Route introuvable" }, 404));
 

@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   UserCog,
   UserPlus,
+  UserCheck,
   Wallet,
   X,
 } from "lucide-react";
@@ -50,6 +51,7 @@ const NAV = [
       { id: "archivage", label: "Archivage électronique", icon: Archive, to: "/admin/archivage" },
       { id: "collaboratif", label: "Travail collaboratif", icon: Network, to: "/admin/collaboratif" },
       { id: "membres", label: "Gestion des membres", icon: UserPlus, to: "/admin/membres" },
+      { id: "adhesions", label: "Adhésions", icon: UserCheck, to: "/admin/adhesions" },
       { id: "cotisations", label: "Cotisations", icon: Wallet, to: "/admin/cotisations" },
       { id: "facturation", label: "Facturation", icon: Receipt, to: "/admin/facturation" },
       { id: "newsletter", label: "Newsletter", icon: Mail, to: "/admin/newsletter" },
@@ -92,6 +94,9 @@ export default function AdminLayout() {
   }
   if (!user) {
     return <Navigate to="/admin/login" replace />;
+  }
+  if (user.role !== "admin") {
+    return <Navigate to="/espace-membre" replace />;
   }
 
   async function handleLogout() {

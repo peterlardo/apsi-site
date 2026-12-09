@@ -9,6 +9,8 @@ import {
 } from "./tokens.js";
 import { requireAuth } from "./middleware.js";
 import { sendResetPasswordEmail } from "./email.js";
+import { sendMembershipConfirmEmail } from "./email-templates.js";
+import { buildVerifyUrl, makeToken, sanitizeSiteBase } from "./member-access.js";
 
 const REFRESH_COOKIE = "apsi_refresh";
 
@@ -44,8 +46,27 @@ auth.post("/login", async (c) => {
   if (!user || !(await bcrypt.compare(password, user.password_hash))) {
     return c.json({ error: "Email ou mot de passe incorrect" }, 401);
   }
+  if (user.role === "membre" && !user.email_verified) {
+    return c.json(
+      {
+        error: "Confirmez d'abord votre adresse email en cliquant sur le lien reçu par email.",
+        code: "email_non_verifie",
+        email: user.email,
+      },
+      403
+    );
+  }
   if (!user.active) {
-    return c.json({ error: "Compte désactivé" }, 403);
+    return c.json(
+      {
+        error:
+          user.role === "membre"
+            ? "Votre dossier d'adhésion est en attente de validation par l'administration."
+            : "Compte désactivé",
+        code: "compte_inactif",
+      },
+      403
+    );
   }
   await c.env.DB.prepare("UPDATE users SET updated_at = datetime('now') WHERE id = ?")
     .bind(user.id)
@@ -175,6 +196,83 @@ auth.post("/reset-password", async (c) => {
   await c.env.DB.prepare("UPDATE password_reset_tokens SET used = 1 WHERE id = ?").bind(row.id).run();
   await c.env.DB.prepare("UPDATE refresh_tokens SET revoked_at = datetime('now') WHERE user_id = ? AND revoked_at IS NULL").bind(row.user_id).run();
   return c.json({ ok: true, message: "Mot de passe réinitialisé avec succès." });
+});
+
+auth.get("/verify-email", async (c) => {
+  const token = String(c.req.query("token") || "").trim();
+  if (!token) {
+    return c.json({ error: "Lien de confirmation invalide." }, 400);
+  }
+  const user = await c.env.DB.prepare(
+    "SELECT id, email, name, role, active, email_verified, verify_expires_at FROM users WHERE verify_token = ?"
+  ).bind(token).first();
+  if (!user) {
+    return c.json(
+      { error: "Ce lien est invalide ou a déjà été utilisé. Connectez-vous ou demandez un nouveau lien." },
+      404
+    );
+  }
+  if (user.verify_expires_at && new Date(user.verify_expires_at) < new Date()) {
+    return c.json(
+      { error: "Ce lien a expiré. Demandez un nouveau lien de confirmation.", code: "lien_expire", email: user.email },
+      410
+    );
+  }
+  await c.env.DB.prepare(
+    "UPDATE users SET email_verified = 1, verify_token = NULL, verify_expires_at = NULL, updated_at = datetime('now') WHERE id = ?"
+  ).bind(user.id).run();
+  return c.json({
+    ok: true,
+    message: user.active
+      ? "Votre adresse email est confirmée. Vous pouvez vous connecter."
+      : "Votre adresse email est confirmée. Votre dossier est maintenant en attente de validation par l'administration.",
+    email: user.email,
+    name: user.name,
+    awaitingValidation: !user.active,
+  });
+});
+
+auth.post("/resend-verification", async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const email = String(body.email || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return c.json({ error: "Adresse email invalide." }, 400);
+  }
+  const generic = {
+    ok: true,
+    message: "Si un compte non confirmé correspond à cette adresse, un nouveau lien vient de lui être envoyé.",
+  };
+  const user = await c.env.DB.prepare(
+    "SELECT * FROM users WHERE email = ? AND role = 'membre'"
+  ).bind(email).first();
+  if (!user || user.email_verified) return c.json(generic);
+  if (user.verify_sent_at && Date.now() - new Date(user.verify_sent_at).getTime() < 60_000) {
+    return c.json({ error: "Un email vient d'être envoyé. Patientez une minute avant de réessayer." }, 429);
+  }
+  const application = await c.env.DB.prepare(
+    "SELECT reference, first_name FROM member_applications WHERE user_id = ? ORDER BY id DESC LIMIT 1"
+  ).bind(user.id).first();
+  const token = makeToken();
+  const expiresAt = new Date(Date.now() + 48 * 3600 * 1000).toISOString();
+  await c.env.DB.prepare(
+    "UPDATE users SET verify_token = ?, verify_expires_at = ?, verify_sent_at = datetime('now') WHERE id = ?"
+  ).bind(token, expiresAt, user.id).run();
+  const siteBase = sanitizeSiteBase(body.site_url || c.env.SITE_URL || c.env.CORS_ORIGIN);
+  try {
+    await sendMembershipConfirmEmail(c.env, {
+      name: application?.first_name || user.name,
+      email: user.email,
+      confirmUrl: buildVerifyUrl(siteBase, token),
+      reference: application?.reference || "",
+    });
+  } catch (err) {
+    console.error("Resend verification email failed:", err.message);
+    return c.json(
+      { error: "L'email n'a pas pu être envoyé. Contactez l'administration à contact@apsi.cg." },
+      502
+    );
+  }
+  return c.json(generic);
 });
 
 export default auth;

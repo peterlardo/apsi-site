@@ -78,7 +78,8 @@ export default function Header() {
               <span className="lang-sep">/</span>
               <button type="button" className={`lang-btn ${lang === "en" ? "is-active" : ""}`} onClick={() => setLang("en")}>EN</button>
             </div>
-            <Link to="/contact" className="btn btn--sm btn--member">
+            <Link to="/connexion" className="nav-login">Connexion</Link>
+            <Link to="/devenir-membre" className="btn btn--sm btn--member">
               <span className="btn-inner">{t("nav.member")}</span>
               <span className="btn-arrow"><ArrowRight size={16} /></span>
             </Link>
